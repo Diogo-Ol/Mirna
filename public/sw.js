@@ -7,7 +7,7 @@ self.addEventListener('push', e => {
   const n = d.notification || {};
   // sempre mostrar algo: o iPhone cancela a inscrição de quem recebe push e não mostra nada
   e.waitUntil(self.registration.showNotification(n.title || 'Mirna', {
-    body: n.body || '', tag: n.tag, renotify: !!n.tag, icon: '/icon-192.png', badge: '/icon-192.png', data: { url: n.navigate || '/' },
+    body: n.body || '', tag: n.tag, renotify: !!n.tag, icon: '/icon-192.png', badge: '/badge-96.png', data: { url: n.navigate || '/' },
   }));
 });
 self.addEventListener('notificationclick', e => {
