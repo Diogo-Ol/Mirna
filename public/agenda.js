@@ -1,0 +1,46 @@
+// Regras de agenda da Mirna. Usado pelo app (navegador) e pelo servidor (Worker).
+// Datas são sempre 'AAAA-MM-DD' e horas 'HH:MM', no fuso de São Paulo.
+export const TZ = 'America/Sao_Paulo';
+
+export const hojeSP = (d = new Date()) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+export const horaSP = (d = new Date()) =>
+  new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
+
+const num = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+export const difDias = (a, b) => num(a) - num(b);
+export const somaDias = (s, n) => new Date((num(s) + n) * 864e5).toISOString().slice(0, 10);
+export const diaSemana = s => new Date(num(s) * 864e5).getUTCDay();
+
+const posCiclo = (m, data) => { const [on, off] = m.ciclo, t = on + off; return ((difDias(data, m.ciclo_inicio) % t) + t) % t; };
+export const emPausa = (m, data) => m.freq === 'ciclo' && posCiclo(m, data) >= m.ciclo[0];
+export const diaCiclo = (m, data) => posCiclo(m, data) + 1;
+
+export function tomaNoDia(m, data) {
+  if (m.uso !== 'agendado' || m.arq) return false;
+  if (m.inicio && data < m.inicio) return false;
+  if (m.fim && data > m.fim) return false;
+  if (m.freq === 'semana') return m.dias.includes(diaSemana(data));
+  if (m.freq === 'ciclo') return !emPausa(m, data);
+  return true;
+}
+
+export const agendaDoDia = (meds, data) =>
+  meds.flatMap(m => tomaNoDia(m, data) ? m.horarios.map(hora => ({ med: m.id, hora })) : [])
+    .sort((a, b) => a.hora.localeCompare(b.hora) || a.med - b.med);
+
+// Quantos dias de calendário o estoque cobre a partir de `desde`, respeitando pausas e dias da semana.
+export function diasDeEstoque(m, desde) {
+  if (m.uso !== 'agendado' || m.estoque == null) return null;
+  let resto = m.estoque;
+  for (let k = 0; k < 400; k++) {
+    const d = somaDias(desde, k);
+    if (m.fim && d > m.fim) return k;           // o tratamento acaba antes do estoque
+    if (!tomaNoDia(m, d)) continue;
+    const precisa = m.dose * m.horarios.length;
+    if (resto < precisa) return k;
+    resto -= precisa;
+  }
+  return 400;
+}
+export const estoqueBaixo = (m, desde) => { const d = diasDeEstoque(m, desde); return d != null && d <= 5; };

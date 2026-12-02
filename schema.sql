@@ -1,0 +1,23 @@
+-- Mirna · banco D1
+CREATE TABLE IF NOT EXISTS pessoas (
+  id INTEGER PRIMARY KEY,
+  papel TEXT NOT NULL UNIQUE CHECK (papel IN ('princesa','parceiro')),
+  token TEXT NOT NULL UNIQUE
+);
+-- cada remédio guarda seus campos em JSON (validados no Worker)
+CREATE TABLE IF NOT EXISTS meds (
+  id INTEGER PRIMARY KEY,
+  dados TEXT NOT NULL,
+  criado TEXT NOT NULL DEFAULT (datetime('now'))
+);
+-- só doses resolvidas ficam aqui; pendente = sem linha
+CREATE TABLE IF NOT EXISTS doses (
+  med INTEGER NOT NULL,
+  data TEXT NOT NULL,
+  hora TEXT NOT NULL,
+  st TEXT NOT NULL CHECK (st IN ('tomei','pulei')),
+  em TEXT,
+  motivo TEXT,
+  PRIMARY KEY (med, data, hora)
+);
+CREATE INDEX IF NOT EXISTS doses_data ON doses (data);

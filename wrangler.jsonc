@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mirna",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "account_id": "b57b5bfb541283f47044d6fb5ff8c6b2",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "mirna", "database_id": "ca703b8f-d365-4cb9-be4c-12d3180065c3" }],
+  "observability": { "enabled": true }
+}
