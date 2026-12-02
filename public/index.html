@@ -585,7 +585,8 @@ const ativos=()=>S.meds.filter(m=>!m.arq);
 async function chamar(metodo,url,corpo){const r=await fetch(url,{method:metodo,headers:{'content-type':'application/json'},body:corpo?JSON.stringify(corpo):undefined});
  const j=await r.json().catch(()=>({}));if(r.status===401){S.eu=null;semAcesso();throw new Error('Sem acesso')}if(!r.ok)throw new Error(j.erro||'Não consegui salvar');return j}
 function falhou(e){toast(e.message+'. Tenta de novo?',null,'m-worried');carregar().then(()=>render(false))}
-async function carregar(){const j=await chamar('GET','/api/estado');S.ajustes=j.ajustes||{};try{S.roupa=JSON.parse(S.ajustes.roupa||'{}')}catch{S.roupa={}}S.vapid=j.vapid;S.push=j.push||{};S.eu=j.eu;S.meds=j.meds;S.reg=new Map(j.doses.map(d=>[chave(d.med,d.data,d.hora),d]));calcDoses()}
+let VERSAO=null;// 1ª versão vista; se o servidor mudar, recarrega (a volta de onde parou cuida do resto)
+async function carregar(){const j=await chamar('GET','/api/estado');VERSAO??=j.versao;if(j.versao&&j.versao!==VERSAO){salvarOnde();location.reload();return new Promise(()=>{})}S.ajustes=j.ajustes||{};try{S.roupa=JSON.parse(S.ajustes.roupa||'{}')}catch{S.roupa={}}S.vapid=j.vapid;S.push=j.push||{};S.eu=j.eu;S.meds=j.meds;S.reg=new Map(j.doses.map(d=>[chave(d.med,d.data,d.hora),d]));calcDoses()}
 function inicioHist(){const ds=S.meds.filter(m=>m.uso==='agendado').map(m=>m.inicio||HOJE).sort();return ds[0]||HOJE}
 function esqueceu(ds,h){return ds<HOJE||(ds===HOJE&&minutos(h)+60<=minutos(agora()))}
 function sequencia(){let n=0;const ini=inicioHist(),lim=somaDias(HOJE,-200); // shortcut: histórico de até 200 dias e agenda atual aplicada ao passado
@@ -1011,7 +1012,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){closeSheet();if($
 setInterval(()=>$('#clock').textContent=agora(),15000);$('#clock').textContent=agora();
 // a cada 30 s: relógio da agenda (atrasos, virada do dia); ao voltar pro app: busca o que mudou
 let ultimoEstado='';setInterval(()=>{if(!S.eu)return;const dia=HOJE;calcDoses();const e=dia+JSON.stringify(S.cobrar&&[S.cobrar.i,S.cobrar.modo]);if(e!==ultimoEstado){ultimoEstado=e;if(S.tab==='hoje'&&!trans&&!moving&&!$('#page').classList.contains('on'))render(false),irPoleiro()}},30000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.eu&&!$('#page').classList.contains('on'))carregar().then(()=>{render(false);irPoleiro()}).catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.eu&&!$('#page').classList.contains('on'))carregar().then(()=>{render(false);irPoleiro();if(cat.classList.contains('ready'))setTimeout(presente,1200)}).catch(()=>{})});
 window.__estado=()=>({trans,moving,hidden,tab:S.tab});
 const espera=ms=>new Promise(r=>setTimeout(r,ms)),sp=$('#splash'),onde=loc.get(ONDE,null),volta=onde&&Date.now()-onde.t<VALE&&loc.get('mirna-onb',0),rapido=volta&&Date.now()-onde.t<15*6e4;
 Promise.all([carregar(),espera(RM||rapido?150:1100)]).then(async()=>{ultimoEstado=HOJE+JSON.stringify(S.cobrar&&[S.cobrar.i,S.cobrar.modo]);

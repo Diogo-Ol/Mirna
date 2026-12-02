@@ -1,6 +1,8 @@
 // Mirna · service worker: mostra as notificações e abre o app ao tocar.
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+// service worker novo: recarrega as telas abertas pra pegar o app novo (não na 1ª instalação)
+let atualizou = false;
+self.addEventListener('install', () => { atualizou = !!self.registration.active; self.skipWaiting(); });
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim().then(() => atualizou && self.clients.matchAll({ type: 'window' }).then(cs => cs.forEach(c => c.navigate(c.url).catch(() => {}))))));
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data.json(); } catch { d = { notification: { title: 'Mirna', body: e.data ? e.data.text() : '' } }; }

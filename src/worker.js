@@ -1,5 +1,5 @@
 import { hojeSP, horaSP, somaDias } from '../public/agenda.js';
-import ESTATICOS from './estaticos.js';
+import ESTATICOS, { VERSAO } from './estaticos.js';
 import { mensagem, enviar } from './push.js';
 import { planejar } from './avisos.js';
 
@@ -101,7 +101,7 @@ async function api(req, env, url, eu) {
     const hoje = hojeSP();
     const { results: doses } = await env.DB.prepare('SELECT med, data, hora, st, em, motivo FROM doses WHERE data >= ? ORDER BY data, hora').bind(somaDias(hoje, -200)).all();
     const { results: aj } = await env.DB.prepare('SELECT chave, valor FROM ajustes').all();
-    return json({ eu: eu.papel, hoje, agora: horaSP(), meds: (await medsDe(env)).map(({ criadoUTC, ...m }) => m), doses, ajustes: Object.fromEntries(aj.map(a => [a.chave, a.valor])), vapid: env.VAPID_PUBLIC, push: await contaInscricoes(env) });
+    return json({ eu: eu.papel, hoje, agora: horaSP(), meds: (await medsDe(env)).map(({ criadoUTC, ...m }) => m), doses, ajustes: Object.fromEntries(aj.map(a => [a.chave, a.valor])), vapid: env.VAPID_PUBLIC, push: await contaInscricoes(env), versao: VERSAO });
   }
 
   if (rota === 'POST /api/dose' || rota === 'DELETE /api/dose') {
