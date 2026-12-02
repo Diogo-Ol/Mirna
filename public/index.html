@@ -698,10 +698,10 @@ function render(anim=true,arg){if(!S.eu)return;const v=$('#view');v.innerHTML=TE
 
 /* ---------- páginas empurradas ---------- */
 function abrir(html){sair();const p=$('#page');p.innerHTML=html;p.scrollTop=0;p.classList.add('on');$('#view').classList.add('behind');requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#page .bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')))}
-function fechar(){$('#page').classList.remove('on');$('#view').classList.remove('behind');render(false);setTimeout(voltar,250)}
+function fechar(){S.pagina=null;$('#page').classList.remove('on');$('#view').classList.remove('behind');render(false);setTimeout(voltar,250)}
 let compra=0;
 function adesaoMes(m){let t=0,ok=0;for(let d=HOJE.slice(0,8)+'01';d<HOJE;d=somaDias(d,1))if(tomaNoDia(m,d))for(const h of m.horarios){t++;if(reg(m.id,d,h)?.st==='tomei')ok++}return[ok,t]}
-function detalhe(id){const m=med(id);compra=m.freq==='ciclo'?(m.placebo?m.ciclo[0]+m.ciclo[1]:m.ciclo[0]):10;const C=2*Math.PI*22,n=dias(m);
+function detalhe(id){S.pagina={tipo:'detalhe',id};const m=med(id);compra=m.freq==='ciclo'?(m.placebo?m.ciclo[0]+m.ciclo[1]:m.ciclo[0]):10;const C=2*Math.PI*22,n=dias(m);
  const prox=[];if(m.uso==='agendado')for(let k=1;prox.length<3&&k<120;k++){const d=somaDias(HOJE,k);if(m.fim&&d>m.fim)break;if(tomaNoDia(m,d))prox.push(`${SEM[diaSemana(d)]} ${dm(d)} · ${m.horarios.join(', ')}`)}
  const freqTxt=m.freq==='ciclo'?(m.placebo?`Cartela ${m.ciclo[0]} + ${m.ciclo[1]} sem hormônio · dia ${diaCiclo(m,HOJE)} de ${m.ciclo[0]+m.ciclo[1]}`:`Ciclo ${m.ciclo[0]} + ${m.ciclo[1]} de pausa · dia ${diaCiclo(m,HOJE)}`):m.freq==='semana'?m.dias.map(k=>SEM[k]).join(', '):'Todo dia';
  const agendaTxt=m.uso==='agendado'?freqTxt+(m.fim?' até '+dm(m.fim):''):m.uso==='precisar'?`Se precisar · a cada ${m.intervalo} h`:'Só estoque';
@@ -716,7 +716,7 @@ function detalhe(id){const m=med(id);compra=m.freq==='ciclo'?(m.placebo?m.ciclo[
  <button class="btn white wide" data-act="arq" data-id="${m.id}">${ic('i-arquivo')}${m.arq?'Desarquivar':'Arquivar'}</button>`)}
 
 let F;
-function form(id){const m=id?med(id):null;F={nome:'',un:'comprimido',dose:1,estoque:'',uso:'agendado',horarios:['08:00'],freq:'diario',dias:[1,2,3,4,5],ciclo:[21,7],ciclo_inicio:HOJE,intervalo:6,validade:'',obs:'',inicio:HOJE,fim:'',...(m?JSON.parse(JSON.stringify(m)):{})};
+function form(id){S.pagina={tipo:'form',id};const m=id?med(id):null;F={nome:'',un:'comprimido',dose:1,estoque:'',uso:'agendado',horarios:['08:00'],freq:'diario',dias:[1,2,3,4,5],ciclo:[21,7],ciclo_inicio:HOJE,intervalo:6,validade:'',obs:'',inicio:HOJE,fim:'',...(m?JSON.parse(JSON.stringify(m)):{})};
  F.estoque=F.estoque??'';F.placeboS=F.placebo?'1':'0';F.duracao=F.fim?'data':'continuo';F.validade=F.validade||'';F.fim=F.fim||'';F.inicio=F.inicio||HOJE;F.horarios=F.horarios||['08:00'];F.dias=F.dias||[1,2,3,4,5];F.ciclo=F.ciclo||[21,7];F.ciclo_inicio=F.ciclo_inicio||HOJE;F.intervalo=F.intervalo||6;F.dose=F.dose||1;
  abrir(formHtml(m))}
 function formHtml(m){const seg=(k,opts)=>`<div class="seg" role="group">${opts.map(([v,t])=>`<button type="button" class="${F[k]===v?'on':''}" data-act="seg" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>`;
@@ -824,8 +824,18 @@ const A={
  close:()=>closeSheet(),
  'cel-close':()=>{$('#cel').classList.remove('on');S.novaFlor=true;render(false);S.novaFlor=false;setTimeout(()=>{const f=$('#jardim .fl.novo');burst(f||$('#jardim')||cat,14);irPoleiro()},500)},
  'toast-undo':()=>{const t=$('#toast');t._undo&&t._undo();t.classList.remove('on')}};
-function fechar0(){$('#page').classList.remove('on');$('#view').classList.remove('behind')}
-document.addEventListener('click',ev=>{if(ev.target.closest('#notif')){const n=$('#notif');n.classList.remove('on');n._tap&&n._tap();return}const e=ev.target.closest('[data-act]');if(e&&A[e.dataset.act])A[e.dataset.act](e)});
+function fechar0(){S.pagina=null;$('#page').classList.remove('on');$('#view').classList.remove('behind')}
+const ONDE='mirna-onde',VALE=3*36e5; // volta de onde parou se saiu há menos de 3 h
+function salvarOnde(){if(!S.eu)return;const pg=$('#page.on'),fm=pg&&S.pagina?.tipo==='form';if(fm)lerForm();
+ loc.set(ONDE,{t:Date.now(),tab:S.tab,ym:S.ym,sel:S.sel,filtro:S.filtro,busca:S.busca,sv:V.scrollTop,sp:pg?pg.scrollTop:0,pagina:pg?S.pagina:null,F:fm?F:null})}
+let svT;const salvarLogo=()=>{clearTimeout(svT);svT=setTimeout(salvarOnde,400)};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')salvarOnde()});addEventListener('pagehide',salvarOnde);
+document.addEventListener('input',salvarLogo,true);document.addEventListener('scroll',salvarLogo,true);
+function restaurar(o){S.tab=o.tab||'hoje';S.ym=o.ym||null;S.sel=o.sel||null;S.filtro=o.filtro||'todos';S.busca=o.busca||'';render(false);
+ requestAnimationFrame(()=>{V.scrollTop=o.sv||0;const pg=o.pagina;if(!pg||(pg.id&&!med(pg.id)))return;
+  if(pg.tipo==='detalhe')detalhe(pg.id);else{form(pg.id);if(o.F){F={...F,...o.F};refazForm()}}
+  requestAnimationFrame(()=>$('#page').scrollTop=o.sp||0)})}
+document.addEventListener('click',ev=>{salvarLogo();if(ev.target.closest('#notif')){const n=$('#notif');n.classList.remove('on');n._tap&&n._tap();return}const e=ev.target.closest('[data-act]');if(e&&A[e.dataset.act])A[e.dataset.act](e)});
 document.addEventListener('input',ev=>{if(ev.target.id==='q'){S.busca=ev.target.value;const tmp=document.createElement('div');tmp.innerHTML=telaEstoque();$('#lista').innerHTML=tmp.querySelector('#lista').innerHTML;document.querySelectorAll('#lista .bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){closeSheet();if($('#cel').classList.contains('on'))A['cel-close']()}});
 setInterval(()=>$('#clock').textContent=agora(),15000);$('#clock').textContent=agora();
@@ -833,10 +843,10 @@ setInterval(()=>$('#clock').textContent=agora(),15000);$('#clock').textContent=a
 let ultimoEstado='';setInterval(()=>{if(!S.eu)return;const dia=HOJE;calcDoses();const e=dia+JSON.stringify(S.cobrar&&[S.cobrar.i,S.cobrar.modo]);if(e!==ultimoEstado){ultimoEstado=e;if(S.tab==='hoje'&&!trans&&!moving&&!$('#page').classList.contains('on'))render(false),irPoleiro()}},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.eu&&!$('#page').classList.contains('on'))carregar().then(()=>{render(false);irPoleiro()}).catch(()=>{})});
 window.__estado=()=>({trans,moving,hidden,tab:S.tab});
-const espera=ms=>new Promise(r=>setTimeout(r,ms)),sp=$('#splash');
-Promise.all([carregar(),espera(RM?150:1100)]).then(async()=>{ultimoEstado=HOJE+JSON.stringify(S.cobrar&&[S.cobrar.i,S.cobrar.modo]);
- const oi=loc.get('mirna-oi','')!==HOJE;loc.set('mirna-oi',HOJE);sp.classList.add('acordou');const tx=sp.querySelector('p');if(oi)tx.textContent=parc()?'Oi! Bora cuidar dela':saudacao()+', princesa!';else tx.style.opacity=0;OI=oi;await espera(RM?100:1300);
- render();sp.classList.add('off');await espera(300);if(loc.get('mirna-onb',0))entrar();else onb()}).catch(()=>sp.classList.add('off'));
+const espera=ms=>new Promise(r=>setTimeout(r,ms)),sp=$('#splash'),onde=loc.get(ONDE,null),volta=onde&&Date.now()-onde.t<VALE&&loc.get('mirna-onb',0),rapido=volta&&Date.now()-onde.t<15*6e4;
+Promise.all([carregar(),espera(RM||rapido?150:1100)]).then(async()=>{ultimoEstado=HOJE+JSON.stringify(S.cobrar&&[S.cobrar.i,S.cobrar.modo]);
+ const oi=loc.get('mirna-oi','')!==HOJE;loc.set('mirna-oi',HOJE);sp.classList.add('acordou');const tx=sp.querySelector('p');if(oi)tx.textContent=parc()?'Oi! Bora cuidar dela':saudacao()+', princesa!';else tx.style.opacity=0;OI=oi;await espera(RM||rapido?120:1300);
+ if(volta)restaurar(onde);else render();sp.classList.add('off');await espera(300);if(loc.get('mirna-onb',0))entrar();else onb()}).catch(()=>sp.classList.add('off'));
 }
 </script>
 </body>
