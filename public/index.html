@@ -504,6 +504,7 @@ const somaMes=(ym,n)=>{let [y,m]=ym.split('-').map(Number);m+=n;y+=Math.floor((m
 const loc={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const S={eu:null,meds:[],reg:new Map(),doses:[],streak:0,cobrar:null,passo:0,novaFlor:false,transMirna:loc.get('mirna-trans',true),tab:'hoje',filtro:'todos',busca:'',ym:null,sel:null};
 const parc=()=>S.eu==='parceiro';
+const NOMES=['princesa','Lua','princesa','Luana','Lua'],voc=()=>NOMES[Math.random()*NOMES.length|0],vocDia=()=>NOMES[difDias(HOJE,'2026-01-01')%NOMES.length]; // títulos mudam por dia, falas sorteiam
 const chave=(m,d,h)=>m+'|'+d+'|'+h;
 const reg=(m,d,h)=>S.reg.get(chave(m,d,h));
 const med=id=>S.meds.find(m=>m.id===id);
@@ -539,7 +540,7 @@ let nt;function notify(txt,onTap){const n=$('#notif');n.querySelector('p').textC
 function sheet(html){$('#sheet .pn').innerHTML='<div class="grab"></div>'+html;$('#sheet').classList.add('on');setTimeout(()=>$('#sheet .pn button, #sheet .pn input')?.focus(),350)}
 const closeSheet=()=>$('#sheet').classList.remove('on');
 function react(mood='m-happy'){setSit(mood);cat.classList.remove('hop');void cat.offsetWidth;cat.classList.add('hop');clearTimeout(cat._t);cat._t=setTimeout(()=>setSit(humorS()),1900)}
-function celebrate(){const c=$('#cel');c.innerHTML=`<div><svg class="m" viewBox="0 0 100 130" aria-hidden="true"><use href="#m-sit" y="10" width="100" height="120"/><use href="#crown" x="36" y="2" width="28" height="16"/></svg><h2>Tudo tomado hoje!</h2><p class="sub">A Mirna tá muito orgulhosa, princesa.</p><p class="sub" style="font-size:12px;margin-top:14px">toque pra fechar</p></div>`;
+function celebrate(){const c=$('#cel');c.innerHTML=`<div><svg class="m" viewBox="0 0 100 130" aria-hidden="true"><use href="#m-sit" y="10" width="100" height="120"/><use href="#crown" x="36" y="2" width="28" height="16"/></svg><h2>Tudo tomado hoje!</h2><p class="sub">A Mirna tá muito orgulhosa, ${voc()}.</p><p class="sub" style="font-size:12px;margin-top:14px">toque pra fechar</p></div>`;
  if(!RM)for(let k=0;k<22;k++){const f=document.createElementNS('http://www.w3.org/2000/svg','svg');f.setAttribute('class','fall');f.innerHTML='<use href="#daisy"/>';f.style.left=Math.random()*100+'%';f.style.animationDuration=2.2+Math.random()*2+'s';f.style.animationDelay=Math.random()*1.2+'s';c.appendChild(f)}
  c.classList.add('on')}
 
@@ -576,7 +577,7 @@ let bt;function fala(txt,mood='m-happy'){const b=$('#bub'),esq=cx,dir=catL.clien
 const todas=()=>S.doses.every(d=>d.st!=='pend');
 const humorS=()=>S.tab!=='hoje'?'m':S.cobrar?(S.cobrar.modo==='30'?'m-worried':'m'):todas()?'sleep':'m';
 function coroa(){cat.classList.toggle('crowned',S.tab==='hoje'&&S.doses.every(d=>d.st!=='pend'))}
-const FRASES=['Miau!','Você tá linda hoje, princesa','Já bebeu água?','Ronron…','Te amo, princesa','Cadê meu sachê?','Cuida de você, tá?'];
+const FRASES=['Miau!','Você tá linda hoje, princesa','Já bebeu água?','Ronron…','Te amo, princesa','Te amo, Lua','Luana, você é demais','Cadê meu sachê?','Cuida de você, tá?'];
 cat.addEventListener('click',e=>{e.stopPropagation();if(!moving)fala(FRASES[Math.floor(Math.random()*FRASES.length)]),burst(cat,8)});
 setInterval(()=>{if(moving||hidden||RM||S.cobrar||cat.classList.contains('sleep')||$('#sheet').classList.contains('on')||Date.now()-parado<6000)return;parado=Date.now();const k=Math.random();
  if(k<.5){setSit('m-wink');setTimeout(()=>setSit(humorS()),900)}else{cat.classList.remove('stretch');void cat.offsetWidth;cat.classList.add('stretch')}},5000);
@@ -587,7 +588,7 @@ function olhar(px,py){const u=$('#pup');if(RM||!u||cat.classList.contains('walki
 document.addEventListener('pointermove',e=>{if(olR)return;olR=requestAnimationFrame(()=>{olR=0;olhar(e.clientX,e.clientY)})},{passive:true});
 document.addEventListener('pointerdown',e=>olhar(e.clientX,e.clientY),{passive:true});
 V.addEventListener('scroll',()=>{const dn=V.scrollTop>lastST;lastST=V.scrollTop;const r=cat.getBoundingClientRect();olhar(r.left+r.width/2,r.top+(dn?400:-400))},{passive:true});
-const cobraTxt=md=>{const n=S.cobrar?med(S.doses[S.cobrar.i].med).nome:'';return{hora:[`Tá na hora: ${n}, princesa!`,'m-wink'],'15':[`Princesa… ${n} tá te esperando`,'m'],'30':['Só saio daqui quando você tomar, princesa','m-worried']}[md]};
+const cobraTxt=md=>{const n=S.cobrar?med(S.doses[S.cobrar.i].med).nome:'';return{hora:[`Tá na hora: ${n}, ${voc()}!`,'m-wink'],'15':[`Princesa… ${n} tá te esperando`,'m'],'30':[`Só saio daqui quando você tomar, ${voc()}`,'m-worried']}[md]};
 function avisoCobrar(){if(S.tab!=='hoje'||!S.cobrar||S.cobrar.avisou||S.doses[S.cobrar.i].st!=='pend')return;S.cobrar.avisou=1;const [t,m]=cobraTxt(S.cobrar.modo);setTimeout(()=>fala(t,m),150)}
 let tapT=0;setInterval(()=>{if(!S.cobrar||S.tab!=='hoje'||trans||hidden||moving||RM||$('#sheet').classList.contains('on')||$('#page').classList.contains('on'))return;const md=S.cobrar.modo;
  if(md==='15'){S.passo^=1;const p=poleiro();if(p)ir(p.x,p.y,()=>setSit(S.passo?'m-worried':'m'),{perch:true})}
@@ -632,9 +633,9 @@ function telaHoje(){
   const late=S.cobrar&&S.cobrar.i===i&&d.st==='pend';if(late)extra+=` · <span class="lt">${S.cobrar.modo==='hora'?'agora':'atrasada '+atrasoTxt(minutos(agora())-minutos(d.h))}</span>`;
   return `<div class="dose st-${d.st}${late?' late':''}" id="dose${i}" style="animation-delay:${i*60}ms"><div class="time">${d.h}</div><div class="info"><div class="n">${esc(m.nome)}</div><div class="d">${m.dose} ${pl(m.dose,m.un)}${m.obs?' · '+esc(m.obs):''}${extra}</div>${pack}</div>${a}</div>`}).join('');
  const prns=ativos().filter(m=>m.uso==='precisar'),prn=prns.map(m=>{const u=ultimaPRN(m),h=Math.floor((Date.now()-u)/36e5);return `<div class="dose"><div class="ti">${ic('i-seprecisar')}</div><div class="info"><div class="n">${esc(m.nome)}</div><div class="d">a cada ${m.intervalo} h · ${u?'última há '+(h<1?'menos de 1 h':h+' h'):'ainda não tomou'}</div></div>${parc()?'':`<button class="btn soft" data-act="prn" data-id="${m.id}">Tomei agora</button>`}</div>`}).join('');
- const vazio=!tot?`<div class="dose" style="justify-content:center;text-align:center;flex-direction:column;padding:18px"><svg viewBox="0 0 140 90" style="width:120px;height:78px" aria-hidden="true"><use href="#m-curl"/></svg><div class="info"><div class="n">${ativos().length?'Nada agendado pra hoje':'Nenhum remédio cadastrado ainda'}</div><div class="d">${ativos().length?'Dia de descanso, princesa.':'Comece pela Farmacinha.'}</div></div>${ativos().length?'':`<button class="btn pri" data-act="novo">${ic('i-mais')}Cadastrar remédio</button>`}</div>`:'';
- return `<div class="top"><div><h1>${parc()?'Dia da princesa':saudacao()+', princesa'}</h1><div class="sub">${dataLonga(HOJE)}</div></div></div>
- ${parc()?`<div class="ban part">${ic('i-olho')}<span>Você está vendo como <b>parceiro</b>. Só a princesa marca as doses.</span></div>`:''}
+ const vazio=!tot?`<div class="dose" style="justify-content:center;text-align:center;flex-direction:column;padding:18px"><svg viewBox="0 0 140 90" style="width:120px;height:78px" aria-hidden="true"><use href="#m-curl"/></svg><div class="info"><div class="n">${ativos().length?'Nada agendado pra hoje':'Nenhum remédio cadastrado ainda'}</div><div class="d">${ativos().length?`Dia de descanso, ${voc()}.`:'Comece pela Farmacinha.'}</div></div>${ativos().length?'':`<button class="btn pri" data-act="novo">${ic('i-mais')}Cadastrar remédio</button>`}</div>`:'';
+ return `<div class="top"><div><h1>${parc()?'Dia da Lua':saudacao()+', '+vocDia()}</h1><div class="sub">${dataLonga(HOJE)}</div></div></div>
+ ${parc()?`<div class="ban part">${ic('i-olho')}<span>Você está vendo como <b>parceiro</b>. Só a Lua marca as doses.</span></div>`:''}
  <div class="hero" data-perch><div class="hrow"><div class="ring"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="27" stroke="rgba(255,255,255,.45)"/><circle class="fg" id="ringfg" cx="33" cy="33" r="27" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${tot?C*(1-done/tot):C}"/></svg><b>${tot?done+'/'+tot:'—'}</b></div>
  <div><div class="big">${!tot?'Dia livre':all?'Tudo certo hoje!':done+' de '+tot+' doses'}</div><small>${ic('i-hoje')}${flores} ${flores===1?'dia':'dias'} sem esquecer</small></div></div>${jardim(flores,all&&tot&&S.novaFlor)}</div>
  ${bans}<div class="sec">Hoje</div>${doses}${vazio}${prn?`<div class="sec">Se precisar</div>${prn}`:''}`}
@@ -683,10 +684,10 @@ function telaEstoque(){
  <div id="lista">${cards||`<div class="empty"><svg viewBox="0 0 140 90" aria-hidden="true"><use href="#m-curl"/></svg><p>${S.filtro==='arq'?'Nenhum remédio arquivado.':S.busca?'Nenhum remédio encontrado.':'A farmacinha está vazia. Toque em Adicionar.'}</p></div>`}</div>`}
 
 function telaAjustes(){
- return `<div class="top"><div><h1>Ajustes</h1><div class="sub">${parc()?'Você é o parceiro':'Tudo pronto, princesa'}</div></div></div>
+ return `<div class="top"><div><h1>Ajustes</h1><div class="sub">${parc()?'Você é o parceiro':'Tudo pronto, Lua'}</div></div></div>
  <div class="set" data-perch><h3>Notificações</h3><p>Os lembretes no celular chegam na próxima etapa do app. Por enquanto a Mirna avisa aqui dentro, com o app aberto.</p></div>
  <div class="set"><h3>Transição com a Mirna</h3><p>Ela anda pela tela pra trocar de aba.</p><div class="seg" role="group">${[[1,'Ligada'],[0,'Desligada']].map(([v,t])=>`<button class="${+S.transMirna===v?'on':''}" data-act="trans" data-v="${v}">${t}</button>`).join('')}</div></div>
- ${parc()?`<div class="set"><h3>Acesso</h3><p>Cada link novo desliga o anterior.</p><div class="list"><button data-act="link" data-v="princesa">${ic('i-link')}Gerar novo link da princesa</button><button data-act="link" data-v="parceiro">${ic('i-link')}Gerar novo link meu</button></div></div>`:''}
+ ${parc()?`<div class="set"><h3>Acesso</h3><p>Cada link novo desliga o anterior.</p><div class="list"><button data-act="link" data-v="princesa">${ic('i-link')}Gerar novo link da Lua</button><button data-act="link" data-v="parceiro">${ic('i-link')}Gerar novo link meu</button></div></div>`:''}
  <div class="set"><div class="list"><a href="/api/exportar" download style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed #E3D2FA;color:inherit;text-decoration:none;font-weight:700;font-size:15px">${ic('i-baixar')}Exportar dados</a><button data-act="onb">${ic('i-seprecisar')}Rever boas-vindas</button></div></div>`}
 
 const TELAS={hoje:telaHoje,cal:telaCal,estoque:telaEstoque,ajustes:telaAjustes};
@@ -743,7 +744,7 @@ function formHtml(m){const seg=(k,opts)=>`<div class="seg" role="group">${opts.m
  <label class="f">Observação<input id="fo" value="${esc(F.obs)}" placeholder="Ex.: tomar com comida" maxlength="120"></label>
  <button class="btn pri wide" data-act="salvar">${ic('i-tomei')}Salvar</button>`}
 function refazForm(){const p=$('#page'),st=p.scrollTop;p.innerHTML=formHtml(F.id?med(F.id):null);p.scrollTop=st}
-function horaHtml(k){const atual=k===''?'':F.horarios[+k];return `<svg class="sm" aria-hidden="true"><use href="#m-wink"/></svg><h2>${k===''?(parc()?'Que horas ela toma?':'Que horas, princesa?'):'Mudar horário'}</h2>
+function horaHtml(k){const atual=k===''?'':F.horarios[+k];return `<svg class="sm" aria-hidden="true"><use href="#m-wink"/></svg><h2>${k===''?(parc()?'Que horas ela toma?':`Que horas, ${voc()}?`):'Mudar horário'}</h2>
  <input class="hora-big" type="time" id="hh" value="${atual}" aria-label="Horário">
  <div class="chips" style="justify-content:center">${['07:00','08:00','12:00','18:00','20:00','22:00'].map(h=>`<button class="chip${h===atual?' on':''}" data-act="hpre" data-v="${h}">${h}</button>`).join('')}</div>
  <button class="btn pri wide" data-act="hok" data-k="${k}">${ic('i-tomei')}${k===''?'Adicionar':'Salvar horário'}</button><button class="btn white wide" data-act="close">Cancelar</button>`}
@@ -752,12 +753,12 @@ function lerForm(){const v=id=>$('#'+id)?.value??'';F.nome=v('fn').trim();F.esto
 /* ---------- boas-vindas ---------- */
 let OB=0;const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),INST=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const OBS=[
- ()=>`<div class="art"><svg viewBox="0 0 220 220" aria-hidden="true"><use href="#daisy" x="10" y="140" width="56" height="56"/><use href="#daisy" x="160" y="120" width="50" height="50"/><use href="#m-sit" x="50" y="34" width="120" height="170"/><use href="#crown" x="96" y="38" width="28" height="16"/></svg></div><h1>${parc()?'Oi! Eu sou a Mirna':'Oi, princesa! Eu sou a Mirna'}</h1><p>${parc()?'Vou cuidar da princesa com você: lembrar dos remédios e te contar se ela esquecer.':'Vou te lembrar dos remédios, cuidar da sua farmacinha e comemorar cada dia com você.'}</p><button class="btn pri wide" data-act="ob-next">${INST?'Vamos começar':'Continuar'}</button>`,
+ ()=>`<div class="art"><svg viewBox="0 0 220 220" aria-hidden="true"><use href="#daisy" x="10" y="140" width="56" height="56"/><use href="#daisy" x="160" y="120" width="50" height="50"/><use href="#m-sit" x="50" y="34" width="120" height="170"/><use href="#crown" x="96" y="38" width="28" height="16"/></svg></div><h1>${parc()?'Oi! Eu sou a Mirna':'Oi, Lua! Eu sou a Mirna'}</h1><p>${parc()?'Vou cuidar da Lua com você: lembrar dos remédios e te contar se ela esquecer.':'Vou te lembrar dos remédios, cuidar da sua farmacinha e comemorar cada dia com você.'}</p><button class="btn pri wide" data-act="ob-next">${INST?'Vamos começar':'Continuar'}</button>`,
  ()=>`<div class="art"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:150px;height:150px"><use href="#m-wink"/></svg></div><h1>Me coloca na tela de início</h1><ol class="steps">${IOS?`<li style="animation-delay:.05s"><b class="n">1</b><span>No Safari, toque em ${ic('i-share')} <b>Compartilhar</b></span></li><li style="animation-delay:.12s"><b class="n">2</b><span>Escolha <b>Adicionar à Tela de Início</b></span></li><li style="animation-delay:.19s"><b class="n">3</b><span>Toque em <b>Adicionar</b> e me abra por lá</span></li>`:`<li style="animation-delay:.05s"><b class="n">1</b><span>No Chrome, toque no menu <b>⋮</b></span></li><li style="animation-delay:.12s"><b class="n">2</b><span>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></span></li><li style="animation-delay:.19s"><b class="n">3</b><span>Abra a Mirna pelo ícone novo</span></li>`}</ol><button class="btn pri wide" data-act="ob-fim">Já fiz isso</button>`];
 function onb(dir=0){OB+=dir;if(OB===1&&INST){fimOnb();return}const o=$('#onb');o.classList.remove('off');o.innerHTML=`<button class="link skip" data-act="ob-skip">Pular</button><div class="stp">${OBS[OB]()}</div><div class="dots">${OBS.map((_,k)=>`<i class="${k===OB?'on':''}"></i>`).join('')}</div>`}
 function fimOnb(){const o=$('#onb');loc.set('mirna-onb',1);burst(o.querySelector('.btn')||o,26);setTimeout(()=>{o.classList.add('off');entrar()},350)}
 let OI=true;
-function entrar(){if(cat.classList.contains('ready'))return;cat.classList.add('ready');setSit('m');const p=poleiro();if(!p)return;place(-90,p.y+40);hidden=false;setTimeout(()=>ir(p.x,p.y,()=>OI&&fala(parc()?'Oi! Bora cuidar dela':'Oi, princesa!','m-wink'),{alto:true}),250)}
+function entrar(){if(cat.classList.contains('ready'))return;cat.classList.add('ready');setSit('m');const p=poleiro();if(!p)return;place(-90,p.y+40);hidden=false;setTimeout(()=>ir(p.x,p.y,()=>OI&&fala(parc()?'Oi! Bora cuidar dela':`Oi, ${voc()}!`,'m-wink'),{alto:true}),250)}
 function semAcesso(){$('#tabs').innerHTML='';$('#onb').classList.add('off');cat.classList.remove('ready');$('#view').innerHTML=`<div class="empty" style="padding-top:80px"><svg viewBox="0 0 100 100" style="width:140px;height:140px" aria-hidden="true"><use href="#m-worried"/></svg><h1 style="margin:10px 0 6px">Opa, não te reconheci</h1><p>Abra a Mirna pelo seu link especial.</p></div>`}
 
 /* ---------- ações ---------- */
@@ -772,20 +773,20 @@ const A={
  tomei:e=>{const i=+e.dataset.i,d=S.doses[i];burst(e,10);salvarDose(i,'tomei');
   const fim=todas();render(false);const c=$('#dose'+i);if(!c)return;
   const flor=()=>{c.classList.remove('plant');c.classList.add('just');const fb=c.querySelector('.bloom');setTimeout(()=>fb&&burst(fb,12),650)};
-  toast('Miau! Anotado, princesa.',()=>desfazer(S.doses.findIndex(x=>x.med===d.med&&x.h===d.h)));
+  toast(`Miau! Anotado, ${voc()}.`,()=>desfazer(S.doses.findIndex(x=>x.med===d.med&&x.h===d.h)));
   if(RM||hidden||trans){flor();if(fim)setTimeout(celebrate,700);return}
   c.classList.add('plant');const L=catL.getBoundingClientRect(),cr=c.getBoundingClientRect(),br=c.querySelector('.bloom').getBoundingClientRect();
   ir(br.left-L.left-cat.offsetWidth-4,cr.top-L.top-cat.offsetHeight+8,()=>{setSit('m-happy');cat.classList.remove('tap','land');void cat.offsetWidth;cat.classList.add('tap');
-   setTimeout(()=>{flor();fala(fim?'A última flor do dia!':'Uma margarida pra você, princesa','m-happy')},380);
+   setTimeout(()=>{flor();fala(fim?'A última flor do dia!':`Uma margarida pra você, ${voc()}`,'m-happy')},380);
    setTimeout(()=>{if(fim)celebrate();else irPoleiro()},fim?1500:1900)})},
  undo:e=>desfazer(+e.dataset.i),
  skip:e=>{const i=e.dataset.i,m=med(S.doses[i].med);sheet(`<svg class="sm" aria-hidden="true"><use href="#m-worried"/></svg><h2>Não vai tomar ${esc(m.nome)}?</h2><p class="sub">Tudo bem. Me conta o motivo (se quiser).</p><div class="chips" style="justify-content:center;margin-top:14px">${['Médico mandou parar','Passando mal','Acabou o remédio','Outro'].map(t=>`<button class="chip" data-act="motivo" data-v="${t}">${t}</button>`).join('')}</div><button class="btn pri wide" data-act="skip-ok" data-i="${i}">Não vou tomar</button><button class="btn white wide" data-act="close">Voltar</button>`)},
  motivo:e=>{document.querySelectorAll('#sheet .chip').forEach(c=>c.classList.toggle('on',c===e))},
  'skip-ok':e=>{const i=+e.dataset.i,d=S.doses[i];salvarDose(i,'pulei',$('#sheet .chip.on')?.dataset.v||'');closeSheet();render(false);react('m-wink');
   toast('Anotado. O parceiro não vai ser avisado.',()=>desfazer(S.doses.findIndex(x=>x.med===d.med&&x.h===d.h)),'m-wink');if(todas())setTimeout(celebrate,700);else irPoleiro()},
- prn:e=>{const m=med(+e.dataset.id),u=ultimaPRN(m),h=(Date.now()-u)/36e5;if(u&&h<m.intervalo){sheet(`<svg class="sm" aria-hidden="true"><use href="#m-worried"/></svg><h2>Calma, princesa</h2><p class="sub">Você tomou ${esc(m.nome)} há ${h<1?'menos de 1 hora':Math.floor(h)+' h'}. O intervalo é de ${m.intervalo} h.</p><button class="btn white wide" data-act="close">Esperar</button><button class="btn soft wide" data-act="prn-ok" data-id="${m.id}">Tomar mesmo assim</button>`);return}A['prn-ok'](e)},
+ prn:e=>{const m=med(+e.dataset.id),u=ultimaPRN(m),h=(Date.now()-u)/36e5;if(u&&h<m.intervalo){sheet(`<svg class="sm" aria-hidden="true"><use href="#m-worried"/></svg><h2>Calma, ${voc()}</h2><p class="sub">Você tomou ${esc(m.nome)} há ${h<1?'menos de 1 hora':Math.floor(h)+' h'}. O intervalo é de ${m.intervalo} h.</p><button class="btn white wide" data-act="close">Esperar</button><button class="btn soft wide" data-act="prn-ok" data-id="${m.id}">Tomar mesmo assim</button>`);return}A['prn-ok'](e)},
  'prn-ok':e=>{const m=med(+e.dataset.id),h=agora();closeSheet();burst(e);S.reg.set(chave(m.id,HOJE,h),{med:m.id,data:HOJE,hora:h,st:'tomei',em:h});if(m.estoque!=null)m.estoque=Math.max(0,m.estoque-m.dose);
-  render(false);react('m-happy');toast(`${m.nome} anotada. Melhoras, princesa!`);chamar('POST','/api/prn',{med:m.id}).catch(falhou)},
+  render(false);react('m-happy');toast(`${m.nome} anotada. Melhoras, ${voc()}!`);chamar('POST','/api/prn',{med:m.id}).catch(falhou)},
  mes:e=>{S.ym=somaMes(S.ym,+e.dataset.v);S.sel=null;$('#view').innerHTML=telaCal(+e.dataset.v>0?'sl':'sr');irPoleiro()},
  day:e=>{if(trans)return;S.sel=e.dataset.d;document.querySelectorAll('.day').forEach(b=>b.classList.toggle('sel',b===e));$('#dd').innerHTML=detDia();irPoleiro()},
  retro:e=>{const m=med(+e.dataset.m);sheet(`<svg class="sm" aria-hidden="true"><use href="#m-happy"/></svg><h2>Tomou depois?</h2><p class="sub">${esc(m.nome)} das ${e.dataset.h} · ${dm(S.sel)}</p><label class="f">Que horas tomou?<input type="time" id="rt" value="${e.dataset.h}"></label><button class="btn pri wide" data-act="retro-ok" data-m="${m.id}" data-h="${e.dataset.h}">Marcar como tomado</button>`)},
@@ -816,7 +817,7 @@ const A={
   catch(err){e.disabled=false;toast(err.message,null,'m-worried')}},
  trans:e=>{S.transMirna=e.dataset.v==='1';loc.set('mirna-trans',S.transMirna);render(false)},
  jardim:()=>{const n=S.streak+(todas()&&S.doses.length?1:0);fala(n?`${n} ${n===1?'margarida':'margaridas'}! Uma pra cada dia sem esquecer`:'Cada dia sem esquecer vira uma margarida aqui','m-happy')},
- link:e=>{const para=e.dataset.v;sheet(`<svg class="sm" aria-hidden="true"><use href="#m-worried"/></svg><h2>Gerar link novo ${para==='princesa'?'da princesa':'seu'}?</h2><p class="sub">O link antigo para de funcionar na hora.</p><button class="btn pri wide" data-act="link-ok" data-v="${para}">${ic('i-link')}Gerar e copiar</button><button class="btn white wide" data-act="close">Cancelar</button>`)},
+ link:e=>{const para=e.dataset.v;sheet(`<svg class="sm" aria-hidden="true"><use href="#m-worried"/></svg><h2>Gerar link novo ${para==='princesa'?'da Lua':'seu'}?</h2><p class="sub">O link antigo para de funcionar na hora.</p><button class="btn pri wide" data-act="link-ok" data-v="${para}">${ic('i-link')}Gerar e copiar</button><button class="btn white wide" data-act="close">Cancelar</button>`)},
  'link-ok':async e=>{try{const {url}=await chamar('POST','/api/link',{para:e.dataset.v});await navigator.clipboard?.writeText(url).catch(()=>{});
   sheet(`<h2>Link novo pronto</h2><p class="sub">Já copiei. Se não colar, copie daqui:</p><label class="f"><input readonly value="${esc(url)}" onfocus="this.select()"></label><button class="btn pri wide" data-act="close">Fechar</button>`)}catch(err){closeSheet();toast(err.message,null,'m-worried')}},
  onb:()=>{OB=0;onb()},
@@ -845,7 +846,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.__estado=()=>({trans,moving,hidden,tab:S.tab});
 const espera=ms=>new Promise(r=>setTimeout(r,ms)),sp=$('#splash'),onde=loc.get(ONDE,null),volta=onde&&Date.now()-onde.t<VALE&&loc.get('mirna-onb',0),rapido=volta&&Date.now()-onde.t<15*6e4;
 Promise.all([carregar(),espera(RM||rapido?150:1100)]).then(async()=>{ultimoEstado=HOJE+JSON.stringify(S.cobrar&&[S.cobrar.i,S.cobrar.modo]);
- const oi=loc.get('mirna-oi','')!==HOJE;loc.set('mirna-oi',HOJE);sp.classList.add('acordou');const tx=sp.querySelector('p');if(oi)tx.textContent=parc()?'Oi! Bora cuidar dela':saudacao()+', princesa!';else tx.style.opacity=0;OI=oi;await espera(RM||rapido?120:1300);
+ const oi=loc.get('mirna-oi','')!==HOJE;loc.set('mirna-oi',HOJE);sp.classList.add('acordou');const tx=sp.querySelector('p');if(oi)tx.textContent=parc()?'Oi! Bora cuidar dela':saudacao()+', '+vocDia()+'!';else tx.style.opacity=0;OI=oi;await espera(RM||rapido?120:1300);
  if(volta)restaurar(onde);else render();sp.classList.add('off');await espera(300);if(loc.get('mirna-onb',0))entrar();else onb()}).catch(()=>sp.classList.add('off'));
 }
 </script>
