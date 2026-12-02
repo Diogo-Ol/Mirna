@@ -14,6 +14,8 @@ export const diaSemana = s => new Date(num(s) * 864e5).getUTCDay();
 
 const posCiclo = (m, data) => { const [on, off] = m.ciclo, t = on + off; return ((difDias(data, m.ciclo_inicio) % t) + t) % t; };
 export const emPausa = (m, data) => m.freq === 'ciclo' && posCiclo(m, data) >= m.ciclo[0];
+// cartelas como a do Ammy (24 + 4): nos dias de "pausa" ela toma o comprimido sem hormônio
+export const diaPlacebo = (m, data) => !!m.placebo && emPausa(m, data);
 export const diaCiclo = (m, data) => posCiclo(m, data) + 1;
 
 export function tomaNoDia(m, data) {
@@ -21,7 +23,7 @@ export function tomaNoDia(m, data) {
   if (m.inicio && data < m.inicio) return false;
   if (m.fim && data > m.fim) return false;
   if (m.freq === 'semana') return m.dias.includes(diaSemana(data));
-  if (m.freq === 'ciclo') return !emPausa(m, data);
+  if (m.freq === 'ciclo') return !!m.placebo || !emPausa(m, data);
   return true;
 }
 

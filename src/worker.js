@@ -38,7 +38,7 @@ function validarMed(d) {
     m.freq = ['diario', 'semana', 'ciclo'].includes(d.freq) ? d.freq : 'diario';
     m.inicio = data(d.inicio); m.fim = data(d.fim);
     if (m.freq === 'semana') { m.dias = [...new Set((d.dias || []).map(n => int(n, 0, 6)))].sort(); if (!m.dias.length) throw new Error('escolha os dias'); }
-    if (m.freq === 'ciclo') { m.ciclo = [int(d.ciclo?.[0], 1, 90), int(d.ciclo?.[1], 0, 90)]; m.ciclo_inicio = data(d.ciclo_inicio) || data(d.inicio) || null; if (!m.ciclo_inicio) throw new Error('informe o 1º dia da cartela'); }
+    if (m.freq === 'ciclo') { m.ciclo = [int(d.ciclo?.[0], 1, 90), int(d.ciclo?.[1], 0, 90)]; m.placebo = d.placebo && m.ciclo[1] > 0 ? 1 : 0; m.ciclo_inicio = data(d.ciclo_inicio) || data(d.inicio) || null; if (!m.ciclo_inicio) throw new Error('informe o 1º dia da cartela'); }
   }
   return m;
 }

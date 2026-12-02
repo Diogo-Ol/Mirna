@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { emPausa, diaCiclo, tomaNoDia, agendaDoDia, diasDeEstoque, somaDias, diaSemana, hojeSP, horaSP } from '../public/agenda.js';
+import { diaPlacebo, emPausa, diaCiclo, tomaNoDia, agendaDoDia, diasDeEstoque, somaDias, diaSemana, hojeSP, horaSP } from '../public/agenda.js';
 
 const pilula = { id: 1, uso: 'agendado', freq: 'ciclo', ciclo: [21, 7], ciclo_inicio: '2026-11-19', horarios: ['08:00'], dose: 1, estoque: 4 };
 
@@ -37,6 +37,17 @@ test('dias de estoque pulam a pausa e param no fim do tratamento', () => {
   const amox = { id: 4, uso: 'agendado', freq: 'diario', horarios: ['08:00', '20:00'], dose: 1, estoque: 100, fim: '2026-12-06' };
   assert.equal(diasDeEstoque(amox, '2026-12-02'), 5);
   assert.equal(diasDeEstoque({ uso: 'estoque', estoque: 3 }, '2026-12-02'), null);
+});
+
+test('Ammy: 24 ativos + 4 sem hormônio, toma todo dia e emenda a cartela', () => {
+  const ammy = { id: 5, uso: 'agendado', freq: 'ciclo', ciclo: [24, 4], placebo: 1, ciclo_inicio: '2026-12-01', horarios: ['21:00'], dose: 1, estoque: 30 };
+  assert.equal(diaCiclo(ammy, '2026-12-24'), 24);
+  assert.equal(diaPlacebo(ammy, '2026-12-24'), false);
+  assert.equal(diaPlacebo(ammy, '2026-12-25'), true);   // 1º verde
+  assert.equal(tomaNoDia(ammy, '2026-12-25'), true);    // continua lembrando
+  assert.equal(diaCiclo(ammy, '2026-12-29'), 1);        // cartela nova no dia seguinte ao 28º
+  assert.equal(diasDeEstoque(ammy, '2026-12-01'), 30);  // consome todo dia
+  assert.equal(tomaNoDia({ ...ammy, placebo: 0 }, '2026-12-25'), false); // sem placebo = pausa de verdade
 });
 
 test('datas e fuso de São Paulo', () => {
