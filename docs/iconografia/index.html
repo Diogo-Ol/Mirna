@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iconografia e logos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carinhoso, delicado, caderno de estudo de um estúdio
+   IDEA: uma prancha de identidade visual (brand book) da Mirna
+   PICTURE: a Mirna e os ícones são o próprio conteúdo
+   COLOUR and TYPE: lilás EBD6FB dominante, tinta ameixa, Mirna preta, amarelo margarida; Fredoka + Nunito
+   LAYOUT: bandas cheias, grades que quebram no celular */
+:root{color-scheme:light;--bg:#EBD6FB;--bg2:#F7EEFD;--ink:#2F3060;--ink2:#47488F;--mut:#6E6A9A;--peri:#9FA1FF;--peri2:#B5BAFF;--sky:#AEE2FF;--mint:#D9F9DF;--cream:#EEF1DA;--rose:#F5CBCB;--blk:#2A2433;--yel:#F6E27A;--daisy:#F6C945;--pink:#F7A8C0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.wm{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:700}
+h2{font-size:32px;font-weight:600;margin-bottom:6px}
+h3{font-size:20px;font-weight:600}
+p{margin:6px 0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.lead{color:var(--mut);max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero svg{width:100%;max-height:380px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.nav a{background:#fff;color:var(--ink2);text-decoration:none;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:20px}
+.card{background:#fff;border-radius:22px;padding:18px}
+.card .n{font-family:Fredoka;font-weight:700;color:var(--peri);font-size:14px}
+.card p{font-size:15px;color:#4a4870}
+.char{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:20px}
+.char .card{text-align:center;padding:14px}
+.char svg{width:120px;height:120px}
+.char b{display:block;font-family:Fredoka;font-weight:600;font-size:17px}
+.char small{color:var(--mut);font-size:13px}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:20px}
+.build svg{width:100%;max-width:360px;background:#fff;border-radius:22px}
+.rules li{margin:6px 0}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:20px}
+.ic{background:#fff;border-radius:18px;padding:14px 8px;text-align:center;font-size:13px;color:var(--mut)}
+.ic svg{width:40px;height:40px;color:var(--ink2);display:block;margin:0 auto 8px}
+.ic.on svg{color:#6E70E0}
+.ic b{display:block;color:var(--ink);font-size:13px}
+.sizes{display:flex;gap:18px;align-items:end;flex-wrap:wrap;margin-top:16px}
+.sizes div{text-align:center;font-size:12px;color:var(--mut)}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:20px}
+.logo{background:#fff;border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.lt{display:flex;gap:16px;align-items:center}
+.lt>svg{width:128px;height:128px;flex:none;filter:drop-shadow(0 6px 10px rgba(47,48,96,.18))}
+.wm{font-size:30px;font-weight:700;color:var(--ink)}
+.tagline{font-size:13px;color:var(--mut);margin-top:4px}
+.small{display:flex;gap:14px;align-items:end;background:var(--bg2);border-radius:16px;padding:12px}
+.small span{font-size:11px;color:var(--mut);display:block;text-align:center}
+.verdict{font-size:13px;font-weight:800;border-radius:999px;padding:4px 10px;align-self:flex-start}
+.v-ok{background:var(--mint);color:#2F7A47}.v-mid{background:var(--cream);color:#6E6420}.v-bad{background:var(--rose);color:#9A3B3B}
+.home{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+.phone{background:linear-gradient(160deg,#B9A0EE,#EBD6FB 60%,#AEE2FF);border:10px solid var(--ink);border-radius:44px;padding:44px 18px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}
+.app{text-align:center;font-size:10.5px;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app svg,.app i{width:60px;height:60px;display:block;margin:0 auto 4px;border-radius:14px}
+.app i{background:rgba(255,255,255,.55)}
+.var{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+.var div{text-align:center;font-size:13px;font-weight:800;color:var(--ink2)}
+.var .wall{padding:18px;border-radius:22px}
+.var svg{width:96px;height:96px}
+.reco{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.reco svg{width:150px;height:150px}
+.reco h2{color:#fff}
+.reco p{color:#E4DDF7}
+.src a{color:var(--ink2)}
+@media(max-width:700px){.hero,.build,.home,.reco{grid-template-columns:1fr}.logos{grid-template-columns:1fr}.reco svg{width:110px;height:110px}}
+@media(prefers-reduced-motion:no-preference){.blink{animation:bl 4s infinite}@keyframes bl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <!-- ===== MIRNA: cabeça (base) ===== -->
+  <symbol id="ears" viewBox="0 0 100 100">
+    <path d="M20 48 25 10 48 30ZM80 48 75 10 52 30Z" fill="#2A2433" stroke="#2A2433" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M27 36 29 21 40 31ZM73 36 71 21 60 31Z" fill="#F7A8C0"/>
+    <ellipse cx="50" cy="57" rx="34" ry="30" fill="#2A2433"/>
+    <path d="M46.5 66h7L50 70z" fill="#F7A8C0"/>
+    <path d="M6 60 24 63M6 69 24 68M94 60 76 63M94 69 76 68" stroke="#8C84A8" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="m" viewBox="0 0 100 100"><use href="#ears"/>
+    <g class="blink" style="transform-origin:50px 55px">
+    <circle cx="37" cy="55" r="9" fill="#F6E27A"/><circle cx="63" cy="55" r="9" fill="#F6E27A"/>
+    <ellipse cx="37" cy="56" rx="3.2" ry="6" fill="#2A2433"/><ellipse cx="63" cy="56" rx="3.2" ry="6" fill="#2A2433"/>
+    <circle cx="40" cy="51" r="2" fill="#fff"/><circle cx="66" cy="51" r="2" fill="#fff"/></g>
+  </symbol>
+  <symbol id="m-happy" viewBox="0 0 100 100"><use href="#ears"/>
+    <path d="M29 57q8-9 16 0M55 57q8-9 16 0" stroke="#F6E27A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="29" cy="67" rx="5" ry="3" fill="#F7A8C0" opacity=".85"/><ellipse cx="71" cy="67" rx="5" ry="3" fill="#F7A8C0" opacity=".85"/>
+  </symbol>
+  <symbol id="m-sleep" viewBox="0 0 100 100"><use href="#ears"/>
+    <path d="M29 55q8 7 16 0M55 55q8 7 16 0" stroke="#9E93B8" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="m-worried" viewBox="0 0 100 100"><use href="#ears"/>
+    <circle cx="37" cy="54" r="10" fill="#F6E27A"/><circle cx="63" cy="54" r="10" fill="#F6E27A"/>
+    <circle cx="37" cy="50" r="3.4" fill="#2A2433"/><circle cx="63" cy="50" r="3.4" fill="#2A2433"/>
+    <path d="M28 41l14-4M72 41l-14-4" stroke="#8C84A8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M86 26c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="#AEE2FF"/>
+  </symbol>
+  <symbol id="m-wink" viewBox="0 0 100 100"><use href="#ears"/>
+    <circle cx="37" cy="55" r="9" fill="#F6E27A"/><ellipse cx="37" cy="56" rx="3.2" ry="6" fill="#2A2433"/><circle cx="40" cy="51" r="2" fill="#fff"/>
+    <path d="M55 57q8-9 16 0" stroke="#F6E27A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="crown" viewBox="0 0 28 16"><path d="M1 15 3 3l7 6 4-8 4 8 7-6 2 12Z" fill="#F6C945" stroke="#E0A92E" stroke-width="1.2" stroke-linejoin="round"/><circle cx="14" cy="10.5" r="1.6" fill="#F7A8C0"/></symbol>
+  <symbol id="daisy" viewBox="0 0 40 40">
+    <g fill="#fff" stroke="#E2D2EE" stroke-width=".8">
+      <ellipse cx="20" cy="8" rx="4.5" ry="8"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(45 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(90 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(135 20 20)"/>
+      <ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(180 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(225 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(270 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(315 20 20)"/>
+    </g><circle cx="20" cy="20" r="6" fill="#F6C945"/>
+  </symbol>
+  <!-- corpo sentado -->
+  <symbol id="m-sit" viewBox="0 0 100 120">
+    <path d="M70 110c16-2 20-18 13-32" fill="none" stroke="#2A2433" stroke-width="8" stroke-linecap="round"/>
+    <path d="M27 113c-5-18-2-38 10-48h26c12 10 15 30 10 48z" fill="#2A2433"/>
+    <ellipse cx="38" cy="113" rx="7" ry="4.5" fill="#2A2433"/><ellipse cx="62" cy="113" rx="7" ry="4.5" fill="#2A2433"/>
+    <use href="#m" x="8" y="0" width="84" height="84"/>
+  </symbol>
+  <!-- deitada dormindo -->
+  <symbol id="m-curl" viewBox="0 0 140 90">
+    <ellipse cx="78" cy="62" rx="48" ry="22" fill="#2A2433"/>
+    <path d="M122 66c8 18-40 24-74 16" fill="none" stroke="#2A2433" stroke-width="10" stroke-linecap="round"/>
+    <use href="#m-sleep" x="4" y="22" width="66" height="66"/>
+    <text x="70" y="22" font-family="Fredoka" font-weight="600" font-size="16" fill="#9FA1FF">z</text><text x="82" y="12" font-family="Fredoka" font-weight="600" font-size="12" fill="#B5BAFF">z</text>
+  </symbol>
+
+  <!-- ===== LOGOS (tile 120, cantos tipo iOS) ===== -->
+  <symbol id="L1" viewBox="0 0 120 120"><!-- Bem-me-quer: margarida com rosto da Mirna -->
+    <rect width="120" height="120" rx="27" fill="#EBD6FB"/>
+    <g fill="#fff" stroke="#DCC6F0" stroke-width="1">
+      <ellipse cx="60" cy="29" rx="10" ry="21"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(30 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(60 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(90 60 62)"/>
+      <ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(120 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(150 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(180 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(210 60 62)"/>
+      <ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(240 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(270 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(300 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(330 60 62)"/>
+    </g>
+    <circle cx="60" cy="62" r="25" fill="#F6C945"/>
+    <use href="#m" x="34" y="34" width="52" height="52"/>
+  </symbol>
+  <symbol id="L2" viewBox="0 0 120 120"><!-- Ronron: Mirna feliz + ondas de ronronar -->
+    <rect width="120" height="120" rx="27" fill="#B5BAFF"/>
+    <path d="M14 52q-5 10 0 20M22 47q-8 15 0 30M106 52q5 10 0 20M98 47q8 15 0 30" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <use href="#m-happy" x="22" y="20" width="76" height="76"/>
+  </symbol>
+  <symbol id="L3" viewBox="0 0 120 120"><!-- Sete Vidas: Mirna sentada sob um arco de 7 pontinhos -->
+    <rect width="120" height="120" rx="27" fill="#EBD6FB"/>
+    <g fill="#F6C945"><circle cx="22" cy="64" r="4"/><circle cx="27" cy="43" r="4"/><circle cx="41" cy="27" r="4"/><circle cx="60" cy="21" r="4"/><circle cx="79" cy="27" r="4"/><circle cx="93" cy="43" r="4"/><circle cx="98" cy="64" r="4"/></g>
+    <use href="#m-sit" x="34" y="30" width="52" height="80"/>
+  </symbol>
+  <symbol id="L4" viewBox="0 0 120 120"><!-- Mirna princesa: coroa + margarida na orelha -->
+    <rect width="120" height="120" rx="27" fill="#EBD6FB"/>
+    <use href="#m" x="14" y="22" width="92" height="92"/>
+    <use href="#crown" x="44" y="14" width="32" height="18"/>
+    <use href="#daisy" x="78" y="20" width="26" height="26"/>
+  </symbol>
+  <symbol id="L5" viewBox="0 0 120 120"><!-- Cápsula-gato -->
+    <rect width="120" height="120" rx="27" fill="#EBD6FB"/>
+    <g transform="rotate(-35 60 60)">
+      <path d="M33 44 37 29 47 41ZM49 41 57 28 60 42Z" fill="#2A2433" stroke="#2A2433" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M60 42H40a18 18 0 0 0 0 36h20z" fill="#2A2433"/>
+      <path d="M60 42h20a18 18 0 0 1 0 36H60z" fill="#fff"/>
+      <path d="M66 50h14a10 10 0 0 1 6 2" stroke="#B5BAFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <circle cx="39" cy="59" r="5" fill="#F6E27A"/><circle cx="53" cy="59" r="5" fill="#F6E27A"/>
+      <ellipse cx="39" cy="59.5" rx="1.8" ry="3.4" fill="#2A2433"/><ellipse cx="53" cy="59.5" rx="1.8" ry="3.4" fill="#2A2433"/>
+      <path d="M44.5 66h3L46 68z" fill="#F7A8C0"/>
+    </g>
+  </symbol>
+  <symbol id="L6" viewBox="0 0 120 120"><!-- Monograma B com orelhas -->
+    <rect width="120" height="120" rx="27" fill="#47488F"/>
+    <path d="M34 34 38 16 50 30ZM70 30 82 16 86 34Z" fill="#EBD6FB" stroke="#EBD6FB" stroke-width="5" stroke-linejoin="round"/>
+    <text x="60" y="94" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="76" fill="#EBD6FB">B</text>
+    <use href="#daisy" x="74" y="70" width="28" height="28"/>
+  </symbol>
+  <!-- variantes iOS 18 do L1 -->
+  <symbol id="L1-dark" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="27" fill="#1C1726"/>
+    <g fill="#3E3557"><ellipse cx="60" cy="29" rx="10" ry="21"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(30 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(60 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(90 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(120 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(150 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(180 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(210 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(240 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(270 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(300 60 62)"/><ellipse cx="60" cy="29" rx="10" ry="21" transform="rotate(330 60 62)"/></g>
+    <circle cx="60" cy="62" r="25" fill="#F6C945"/>
+    <use href="#m" x="34" y="34" width="52" height="52"/>
+  </symbol>
+
+  <!-- ===== ÍCONES DE INTERFACE: grade 24, traço 2, pontas redondas ===== -->
+  <g id="ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></g>
+  <symbol id="i-hoje" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="15.5" rx="5" ry="4"/><circle cx="5.5" cy="10" r="1.8"/><circle cx="9.5" cy="5.8" r="1.8"/><circle cx="14.5" cy="5.8" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></g><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-estoque" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="8" width="12" height="13" rx="3"/><rect x="7.5" y="3.5" width="9" height="4.5" rx="1.5"/><path d="M12 12v5M9.5 14.5h5"/></g></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.4" fill="#fff"/><circle cx="15" cy="17" r="2.4" fill="#fff"/></g></symbol>
+  <symbol id="i-comp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="13" rx="8.5" ry="6"/><path d="M12 9.5v7"/><path d="M5 9.5q7-4.5 14 0" opacity=".45"/></g></symbol>
+  <symbol id="i-caps" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" transform="rotate(-45 12 12)"><rect x="3" y="8.5" width="18" height="7" rx="3.5"/><path d="M12 8.5v7"/></g></symbol>
+  <symbol id="i-gotas" viewBox="0 0 24 24"><path d="M12 3c3 4.5 6 8 6 11.5a6 6 0 0 1-12 0C6 11 9 7.5 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-xarope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9.5 3h5v3l2.5 3.5V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9.5L9.5 6z"/><path d="M7 13h10"/></g></symbol>
+  <symbol id="i-sache" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 6.5 7 5l2 1.5L11 5l2 1.5L15 5l2 1.5L19 5v14a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19z"/><path d="M9 12h6"/></g></symbol>
+  <symbol id="i-sino" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
+  <symbol id="i-tomei" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/></g></symbol>
+  <symbol id="i-pular" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-3-3 3 3-3 3"/></g></symbol>
+  <symbol id="i-desfazer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 6 5 10l4 4"/><path d="M5 10h9a5 5 0 0 1 0 10h-3"/></g></symbol>
+  <symbol id="i-carrinho" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></g></symbol>
+  <symbol id="i-validade" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></g></symbol>
+  <symbol id="i-cartela" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8.5" cy="10" r="1.6"/><circle cx="12" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/><circle cx="8.5" cy="14.5" r="1.6"/><circle cx="12" cy="14.5" r="1.6"/></g><circle cx="15.5" cy="14.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-seprecisar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="5.5" rx="2.4" ry="3.2"/><ellipse cx="12" cy="18.5" rx="2.4" ry="3.2"/><ellipse cx="5.5" cy="12" rx="3.2" ry="2.4"/><ellipse cx="18.5" cy="12" rx="3.2" ry="2.4"/></g></symbol>
+  <symbol id="i-sequencia" viewBox="0 0 24 24"><path d="M12 3.5l2.4 5.3 5.8.6-4.4 3.9 1.3 5.7L12 16l-5.1 3 1.3-5.7-4.4-3.9 5.8-.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
+  <symbol id="i-parceiro" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></symbol>
+  <symbol id="i-esqueceu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></g></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-avanca" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+
+<header class="band"><div class="in hero">
+  <div>
+    <h1>Iconografia da Mirna 🌼</h1>
+    <p class="lead">Estudo de identidade visual do app da princesa: regras de ícone para iPhone e Android, a Mirna como personagem, 25 ícones de interface e 6 modelos de logo testados em tamanho real.</p>
+    <nav class="nav"><a href="#principios">Princípios</a><a href="#mirna">A Mirna</a><a href="#icones">Ícones</a><a href="#logos">Logos</a><a href="#teste">Teste real</a><a href="#recomendacao">Recomendação</a></nav>
+  </div>
+  <svg viewBox="0 0 220 200" role="img" aria-label="Mirna sentada entre margaridas">
+    <ellipse cx="110" cy="186" rx="80" ry="10" fill="#DCC0F2"/>
+    <use href="#daisy" x="22" y="130" width="44" height="44"/><use href="#daisy" x="156" y="118" width="52" height="52"/><use href="#daisy" x="170" y="156" width="30" height="30"/>
+    <use href="#m-sit" x="56" y="20" width="110" height="168"/>
+    <use href="#crown" x="97" y="40" width="28" height="16"/>
+  </svg>
+</div></header>
+
+<section class="band alt" id="principios"><div class="in">
+  <h2>1 · Princípios</h2>
+  <p class="lead">O que separa um ícone que se reconhece de longe de um que some na tela. As regras vêm das diretrizes da Apple e do padrão de ícones de web app.</p>
+  <div class="grid">
+    <div class="card"><div class="n">01 · Uma ideia só</div><h3>Um elemento central</h3><p>Ícone bom tem uma forma que se reconhece em meio segundo. Duas ideias brigando viram ruído a 60 px.</p></div>
+    <div class="card"><div class="n">02 · Sem texto</div><h3>O nome fica embaixo</h3><p>O iPhone já escreve o nome abaixo do ícone. Letra dentro do ícone fica ilegível pequena (a Apple recomenda evitar).</p></div>
+    <div class="card"><div class="n">03 · Contraste</div><h3>Pastel precisa de âncora</h3><p>Lilás sobre rosa some. A Mirna preta é a âncora perfeita: o ponto escuro que o olho acha primeiro.</p></div>
+    <div class="card"><div class="n">04 · Tamanho real</div><h3>Testar a 29 px</h3><p>O ícone aparece a 60 px na tela inicial, 40 px no Spotlight e 29 px nos Ajustes. Detalhe fino desaparece.</p></div>
+    <div class="card"><div class="n">05 · Zona segura</div><h3>Android corta em círculo</h3><p>No Android o ícone pode virar círculo. O desenho importante cabe em 80% do centro (padrão "maskable").</p></div>
+    <div class="card"><div class="n">06 · Família</div><h3>Mesmo traço em tudo</h3><p>Ícones de interface na grade de 24 px, traço de 2 px, pontas redondas. Arredondado combina com a Mirna.</p></div>
+    <div class="card"><div class="n">07 · Modo escuro</div><h3>Três versões no iOS</h3><p>Desde o iOS 18 o iPhone pode mostrar ícones clara, escura ou tingida. Planejar as três desde já.</p></div>
+    <div class="card"><div class="n">08 · Personagem com regra</div><h3>A Mirna nunca muda de forma</h3><p>Proporções fixas; só a expressão muda. Assim ela é sempre a mesma gatinha em todo lugar.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="mirna"><div class="in">
+  <h2>2 · A Mirna, ficha da personagem</h2>
+  <p class="lead">Gatinha pretinha, olhos amarelos, narizinho e orelhas rosa. Desenho original, feito só com círculos e triângulos para ficar legível em qualquer tamanho.</p>
+  <div class="build">
+    <svg viewBox="0 0 200 200" role="img" aria-label="Construção da cabeça da Mirna">
+      <use href="#m" x="20" y="20" width="160" height="160"/>
+      <g fill="none" stroke="#9FA1FF" stroke-width="1.2" stroke-dasharray="4 3">
+        <ellipse cx="100" cy="111" rx="54" ry="48"/><circle cx="79" cy="108" r="14"/><circle cx="121" cy="108" r="14"/><path d="M52 97 60 36 97 68ZM148 97 140 36 103 68Z"/><path d="M20 108h160M100 30v150"/>
+      </g>
+    </svg>
+    <div>
+      <h3>Regras de construção</h3>
+      <ul class="rules">
+        <li><b>Cabeça:</b> uma elipse um pouco mais larga que alta (34 × 30).</li>
+        <li><b>Orelhas:</b> triângulos de pontas arredondadas, com o miolo rosa <code>#F7A8C0</code>.</li>
+        <li><b>Olhos:</b> grandes, amarelos <code>#F6E27A</code>, com pupila vertical e um brilho branco. São eles que dão a fofura.</li>
+        <li><b>Cor:</b> preto arroxeado <code>#2A2433</code>, nunca preto puro. Fica mais macio sobre o lilás.</li>
+        <li><b>Abaixo de 40 px:</b> some o bigode, somem os brilhos. Ficam a silhueta e os olhos.</li>
+        <li><b>Acessório de princesa:</b> coroinha dourada, só em momentos especiais (conquistas e boas-vindas).</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">Expressões e onde aparecem</h3>
+  <div class="char">
+    <div class="card"><svg><use href="#m"/></svg><b>Normal</b><small>Tela Hoje, notificações</small></div>
+    <div class="card"><svg><use href="#m-happy"/></svg><b>Feliz</b><small>Tocou em "Tomei"</small></div>
+    <div class="card"><svg><use href="#m-wink"/></svg><b>Piscadinha</b><small>Lembrete de insistência</small></div>
+    <div class="card"><svg><use href="#m-worried"/></svg><b>Preocupada</b><small>Notificação desligada, estoque acabando</small></div>
+    <div class="card"><svg><use href="#m-sleep"/></svg><b>Dormindo</b><small>Dia sem remédios, pausa da cartela</small></div>
+    <div class="card"><svg viewBox="0 0 100 100"><use href="#m-happy"/><use href="#crown" x="34" y="0" width="32" height="18"/></svg><b>Princesa</b><small>Sequência de dias, boas-vindas</small></div>
+  </div>
+  <h3 style="margin-top:28px">Corpo inteiro (ilustrações de tela)</h3>
+  <div class="char">
+    <div class="card"><svg viewBox="0 0 100 120"><use href="#m-sit"/></svg><b>Sentada</b><small>Tela de boas-vindas</small></div>
+    <div class="card"><svg viewBox="0 0 140 90"><use href="#m-curl"/></svg><b>Enroladinha</b><small>"Nada pra tomar hoje 💤"</small></div>
+    <div class="card"><svg viewBox="0 0 120 120"><use href="#m-sit" x="18" y="10" width="70" height="104"/><use href="#daisy" x="70" y="56" width="32" height="32"/></svg><b>Com margarida</b><small>"Tudo tomado hoje!"</small></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="icones"><div class="in">
+  <h2>3 · Ícones de interface</h2>
+  <p class="lead">25 ícones da mesma família, cobrindo todas as telas da especificação. Grade de 24 px, traço de 2 px e pontas redondas. Ameixa quando inativo, periwinkle forte quando ativo (contraste mínimo de 3:1 com o fundo branco).</p>
+  <div class="icons" id="iconGrid"></div>
+  <h3 style="margin-top:24px">Mesmo ícone em 4 tamanhos</h3>
+  <div class="sizes" style="color:var(--ink2)">
+    <div><svg width="16" height="16"><use href="#i-hoje"/></svg><br>16</div>
+    <div><svg width="24" height="24"><use href="#i-hoje"/></svg><br>24</div>
+    <div><svg width="32" height="32"><use href="#i-hoje"/></svg><br>32</div>
+    <div><svg width="48" height="48"><use href="#i-hoje"/></svg><br>48</div>
+  </div>
+</div></section>
+
+<section class="band" id="logos"><div class="in">
+  <h2>4 · Seis modelos de logo</h2>
+  <p class="lead">Um conceito para cada nome finalista, mais dois que servem para qualquer nome. Cada um traz o teste de tamanho real (60, 40 e 29 px) e um veredito honesto.</p>
+  <div class="logos" id="logoGrid"></div>
+</div></section>
+
+<section class="band alt" id="teste"><div class="in">
+  <h2>5 · Teste na tela inicial</h2>
+  <p class="lead">Os 6 conceitos no tamanho real, entre ícones genéricos, sobre um papel de parede lilás. Quem você acha primeiro?</p>
+  <div class="home">
+    <div class="phone" id="homeGrid"></div>
+    <div>
+      <h3>O que o teste mostra</h3>
+      <ul class="rules">
+        <li><b>Bem-me-quer</b> é o mais rápido de achar: o círculo branco com o centro escuro pula do fundo lilás.</li>
+        <li><b>Mirna princesa</b> também se destaca, mas a coroa e a margarida viram pontinhos amarelos.</li>
+        <li><b>Sete Vidas</b> perde a ideia: os 7 pontinhos somem e sobra "um gato" genérico.</li>
+        <li><b>Cápsula-gato</b> é muito clara ("remédio + gato"), mas fica pequena dentro do quadrado.</li>
+        <li><b>Monograma B</b> é elegante, mas é o que tem menos cara dela.</li>
+      </ul>
+      <h3 style="margin-top:18px">Variantes do iOS 18 (Bem-me-quer)</h3>
+      <div class="var">
+        <div><div class="wall" style="background:#D9C6F5"><svg><use href="#L1"/></svg></div>Clara</div>
+        <div><div class="wall" style="background:#0E0B14"><svg><use href="#L1-dark"/></svg></div>Escura</div>
+        <div><div class="wall" style="background:#0E0B14"><svg style="filter:grayscale(1) sepia(1) hue-rotate(200deg) saturate(2.2) brightness(.95)"><use href="#L1-dark"/></svg></div>Tingida</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="recomendacao"><div class="in">
+  <div class="reco">
+    <svg><use href="#L1"/></svg>
+    <div>
+      <h2>Decisão: logo 1, nome Mirna</h2>
+      <p>A margarida, que ela ama, com a Mirna no miolo. O app leva o nome da gatinha que está no centro do logo.</p>
+      <p>É o mais legível nos tamanhos pequenos, funciona nas três variantes do iOS e cabe no círculo do Android. A Mirna princesa (modelo 4) fica como ilustração de boas-vindas e conquistas.</p>
+    </div>
+  </div>
+  <p class="src" style="margin-top:22px;font-size:14px">Referências: <a href="https://developer.apple.com/design/human-interface-guidelines/app-icons">Apple HIG · App icons</a> · <a href="https://web.dev/articles/maskable-icon">web.dev · Maskable icons</a> · <a href="https://developer.apple.com/design/human-interface-guidelines/icons">Apple HIG · Icons</a></p>
+</div></section>
+
+<script>
+{
+const icons=[["i-hoje","Hoje",1],["i-cal","Calendário"],["i-estoque","Estoque"],["i-ajustes","Ajustes"],["i-comp","Comprimido"],["i-caps","Cápsula"],["i-gotas","Gotas"],["i-xarope","Xarope (ml)"],["i-sache","Sachê"],["i-sino","Lembrete"],["i-tomei","Tomei",1],["i-pular","Não vou tomar"],["i-desfazer","Desfazer"],["i-carrinho","Estoque baixo"],["i-validade","Validade"],["i-cartela","Cartela / ciclo"],["i-seprecisar","Se precisar"],["i-sequencia","Sequência"],["i-link","Link de acesso"],["i-parceiro","Parceiro"],["i-busca","Buscar"],["i-esqueceu","Esqueceu"],["i-volta","Voltar"],["i-avanca","Avançar"],["i-mais","Adicionar"]];
+document.getElementById('iconGrid').innerHTML=icons.map(([id,n,on])=>`<div class="ic${on?' on':''}"><svg><use href="#${id}"/></svg><b>${n}</b>${on?'ativo':'inativo'}</div>`).join('');
+const logos=[
+ ["L1","Bem-me-quer","Margarida com a Mirna no miolo","Une flor, gata e o sentido de cuidado. O círculo branco com o centro escuro é a forma mais legível de todas.","v-ok","Melhor legibilidade"],
+ ["L2","Ronron","Mirna feliz ronronando","Fofo e simpático. As ondas do ronronar comunicam carinho, mas perdem força a 29 px.","v-mid","Bom, menos único"],
+ ["L3","Sete Vidas","Mirna sentada sob 7 pontinhos","Ideia esperta, mas os 7 pontos somem no pequeno e a mensagem não chega.","v-bad","Não funciona pequeno"],
+ ["L4","Mirna","A Mirna princesa, com coroa e margarida","O mais personalizado e a cara dela. A coroa vira um pontinho amarelo no tamanho pequeno, mas o rosto segura.","v-ok","Ótimo, muito pessoal"],
+ ["L5","Remiau","Cápsula com cara de gato","Diz 'remédio + gato' na hora e serve pra qualquer nome. Mais genérico, menos ela.","v-mid","Claro, menos afetivo"],
+ ["L6","Bem-me-quer","Monograma B com orelhinhas","Elegante e adulto. Letra em ícone vai contra a regra 02 e tem pouca cara de gato.","v-bad","Menos a cara dela"]];
+document.getElementById('logoGrid').innerHTML=logos.map(([id,name,sub,txt,v,vt],i)=>`<div class="logo"><div class="lt"><svg><use href="#${id}"/></svg><div><div class="tagline">Modelo ${i+1}</div><div class="wm">${name}</div><div class="tagline">${sub}</div></div></div><p style="font-size:15px;color:#4a4870">${txt}</p><div class="small">${[60,40,29].map(s=>`<div><svg width="${s}" height="${s}"><use href="#${id}"/></svg><span>${s}px</span></div>`).join('')}</div><span class="verdict ${v}">${vt}</span></div>`).join('');
+const fill=['#7FB7E8','#F0A35E','#8BC78A','#E8C25A','#B48FD9','#6FC2C0'];
+const home=[...fill.slice(0,3).map((c,i)=>`<div class="app"><i style="background:${c}"></i>App</div>`),...logos.map(([id,n])=>`<div class="app"><svg><use href="#${id}"/></svg>${n}</div>`),...fill.slice(3).map(c=>`<div class="app"><i style="background:${c}"></i>App</div>`),`<div class="app"><i></i>App</div>`,`<div class="app"><i></i>App</div>`,`<div class="app"><i style="background:#F28C8C"></i>App</div>`];
+document.getElementById('homeGrid').innerHTML=home.join('');
+}
+</script>
+</body>
+</html>
