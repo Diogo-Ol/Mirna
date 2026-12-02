@@ -140,6 +140,22 @@ NOMES={'laco':'Laço rosa','margarida':'Margarida na orelha','gorro':'Gorro de l
  'sueter':'Suéter de coração','mochila':'Mochilinha','asas':'Asas de borboleta','capa':'Capa de rainha'}
 ORDEM_DOIS=['laco','sininho','oculos-coracao','margarida','bandana','gorro','cachecol','oculos-redondos','boina','colar','gravata','estrelinhas','palha','mochila','sueter']
 ORDEM_MES=['coroa','asas','capa','tiara-lua','coroa-flores','festa']
+# ===== presentes (já liberados, fora das conquistas) =====
+NATAL='#E25C6E'; NATAL2='#C9435A'; PINHO='#7CC49A'; PINHO2='#5FA97E'
+def zigue(x0,x1,y,a=2.6,p=4):  # faixa em zigue-zague do suéter natalino
+    d=f'M{x0} {y}'+''.join(f'l{p/2} {-a if k%2==0 else a}' for k in range(int((x1-x0)/(p/2))))
+    return f'<path d="{d}" stroke="#fff" stroke-width="1.3" fill="none" stroke-linejoin="round"/>'
+def floco(cx,cy,r,cor='#fff',w=1.3):
+    return f'<path d="M{cx} {cy-r}v{2*r}M{cx-r*.87:.2f} {cy-r/2:.2f}l{r*1.73:.2f} {r}M{cx-r*.87:.2f} {cy+r/2:.2f}l{r*1.73:.2f} {-r}" stroke="{cor}" stroke-width="{w}" stroke-linecap="round"/>'
+ITENS['gorro-noel']={'parte':'cabeca','sit':{'topo':f'<path d="M33 27C33 13 44 5.6 56 7.6C66.4 9.4 74.6 18 78.6 31.4L73.4 32.6C70.6 24.6 67 20 64.4 19.6C66.4 21.6 67 24.4 67 27Z" fill="{NATAL}"/><path d="M56 7.6C66.4 9.4 74.6 18 78.6 31.4L75.8 32C72 21 66 13.4 57 10.6Z" fill="{NATAL2}" opacity=".6"/><rect x="31" y="22.6" width="38" height="8.4" rx="4.2" fill="#fff" stroke="#E6DDF0"/><circle cx="76.6" cy="33.6" r="5.4" fill="#fff" stroke="#E6DDF0"/><path d="M38 25.4q-4.4-3.6-8.6-.8 3.4 3.8 8.6.8zM38 25.4q1.4-5.4-2.6-8-1.8 4.6 2.6 8z" fill="{PINHO}" stroke="{PINHO2}" stroke-width=".7"/><circle cx="39.6" cy="27" r="1.9" fill="{NATAL}"/><circle cx="42.4" cy="25.4" r="1.7" fill="{NATAL}"/>'}}
+ITENS['cachecol-natal']={'parte':'pescoco',**{pose:{c:v.replace('#9FA1FF',NATAL) for c,v in d.items()} for pose,d in ITENS['cachecol'].items() if pose!='parte'}}
+ITENS['sueter-natal']={'parte':'corpo',
+   'sit':{'meio':f'<g clip-path="url(#clip-corpo-sit)"><rect x="20" y="58" width="60" height="44" fill="{PINHO}"/><rect x="20" y="77" width="60" height="8" fill="{NATAL}"/>{zigue(20,80,82.6)}<path d="M20 97h60M20 100h60" stroke="{PINHO2}" stroke-width="1.4"/><path d="M38 64Q50 75 62 64" stroke="{NATAL}" stroke-width="5" fill="none"/></g>{floco(50,92.4,4.2)}'},
+   'lado':{'meio':f'<g clip-path="url(#clip-corpo-lado)"><rect x="10" y="14" width="56" height="30" fill="{PINHO}"/><rect x="10" y="24" width="56" height="5.6" fill="{NATAL}"/>{zigue(10,66,28,1.6,3)}<path d="M16 38.4h44" stroke="{PINHO2}" stroke-width="1.2"/></g><path d="M53 19.4Q50.4 28 55 36" stroke="{NATAL}" stroke-width="3.4" fill="none"/>{floco(36,34.4,2.4,w=1)}'},
+   'cima':{'meio':f'<g clip-path="url(#clip-corpo-cima)"><rect x="10" y="24" width="40" height="44" fill="{PINHO}"/><rect x="10" y="42" width="40" height="6" fill="{NATAL}"/>{zigue(10,50,46.4,1.8,3)}<path d="M14 60h32" stroke="{PINHO2}" stroke-width="1.4"/></g>'},
+   'dorme':{'meio':f'<g clip-path="url(#clip-corpo-dorme)"><rect x="30" y="38" width="100" height="50" fill="{PINHO}"/><rect x="30" y="58" width="100" height="8" fill="{NATAL}"/>{zigue(30,130,63.6)}<path d="M30 78h100" stroke="{PINHO2}" stroke-width="1.6"/></g>'}}
+NOMES.update({'gorro-noel':'Gorro de Noel','cachecol-natal':'Cachecol de Natal','sueter-natal':'Suéter natalino'})
+PRESENTE=['gorro-noel','cachecol-natal','sueter-natal']
 VB={'sit':'0 0 100 120','lado':'0 0 80 56','cima':'0 0 60 84','dorme':'0 0 140 90'}
 DORME_CORPO='M34 63a46 21.5 0 1 0 92 0a46 21.5 0 1 0-92 0Z'
 
@@ -160,7 +176,7 @@ def defs():
     return '\n'.join(out)
 
 def catalogo():  # o que o app precisa saber: parte, nome e quais camadas existem em cada pose
-    return {'itens':{i:[it['parte'],NOMES[i]] for i,it in ITENS.items()},'dois':ORDEM_DOIS,'mes':ORDEM_MES,
+    return {'itens':{i:[it['parte'],NOMES[i]] for i,it in ITENS.items()},'dois':ORDEM_DOIS,'mes':ORDEM_MES,'presente':PRESENTE,
             'pecas':{i:{pose:sorted(it[pose]) for pose in ('sit','lado','cima','dorme') if pose in it} for i,it in ITENS.items()}}
 
 if __name__=='__main__':
