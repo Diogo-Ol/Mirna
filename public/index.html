@@ -910,7 +910,7 @@ const passos=()=>{const p=['oi'];if(!INST)p.push('inst');const pode=PUSH()&&(INS
 function onb(dir=0){const ps=passos();OB+=dir;if(OB>=ps.length){fimOnb();return}const o=$('#onb');o.classList.remove('off');o.innerHTML=`<button class="link skip" data-act="ob-skip">Pular</button><div class="stp">${OBS[ps[OB]]()}</div><div class="dots">${ps.map((_,k)=>`<i class="${k===OB?'on':''}"></i>`).join('')}</div>`}
 function fimOnb(){const o=$('#onb');loc.set('mirna-onb',1);burst(o.querySelector('.btn')||o,26);setTimeout(()=>{o.classList.add('off');entrar()},350)}
 let OI=true;
-function entrar(){if(cat.classList.contains('ready'))return;cat.classList.add('ready');setSit('m');const p=poleiro();if(!p)return;place(-90,p.y+40);hidden=false;setTimeout(()=>ir(p.x,p.y,()=>{OI&&fala(parc()?'Oi! Bora cuidar dela':`Oi, ${voc()}!`,'m-wink');setTimeout(presente,900)},{alto:true}),250)}
+function entrar(){if(cat.classList.contains('ready'))return;cat.classList.add('ready');setSit('m');tamanho(S.tab);const p=poleiro();if(!p)return;place(-90,p.y+40);hidden=false;setTimeout(()=>ir(p.x,p.y,()=>{OI&&fala(parc()?'Oi! Bora cuidar dela':`Oi, ${voc()}!`,'m-wink')},{alto:true}),250);setTimeout(presente,2600)}
 function semAcesso(){$('#tabs').innerHTML='';$('#onb').classList.add('off');cat.classList.remove('ready');$('#view').innerHTML=`<div class="empty" style="padding-top:80px"><svg viewBox="0 0 100 100" style="width:140px;height:140px" aria-hidden="true"><use href="#m-worried"/></svg><h1 style="margin:10px 0 6px">Opa, não te reconheci</h1><p>Abra a Mirna pelo seu link especial.</p></div>`}
 
 /* ---------- ações ---------- */
