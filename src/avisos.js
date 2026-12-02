@@ -39,8 +39,8 @@ export function planejar({ meds, feito, hoje, agora, comHistorico = false }) {
     for (const para of ['princesa', 'parceiro']) out.push({ chave: `e|${hoje}|${m.id}|${para}`, para, titulo: 'Estoque acabando', corpo: `${m.nome} dá pra só mais ${n} ${n === 1 ? 'dia' : 'dias'}. Hora de comprar!`, tag: `estoque-${m.id}` });
   }
   if (comHistorico) {
-    const h = historico(meds, feito, hoje), ult = [...h.sem, ...h.mes].sort().pop();
-    if (ult === hoje) out.push({ chave: `m|${hoje}`, para: 'parceiro', titulo: 'Conquista da Lua', corpo: `A Lua completou ${h.st} dias seguidos sem esquecer! Manda um carinho pra ela.`, tag: 'marco' });
+    const h = historico(meds, feito, hoje); // parceiro: só no selo de 30 dias (as conquistas de 2 em 2 aparecem no app)
+    if (h.mes.at(-1) === hoje) out.push({ chave: `m|${hoje}`, para: 'parceiro', titulo: 'Conquista da Lua', corpo: `A Lua completou ${h.st} dias seguidos sem esquecer! Manda um carinho pra ela.`, tag: 'marco' });
   }
   return out;
 }

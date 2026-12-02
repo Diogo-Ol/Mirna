@@ -50,16 +50,16 @@ test('Ammy: 24 ativos + 4 sem hormônio, toma todo dia e emenda a cartela', () =
   assert.equal(tomaNoDia({ ...ammy, placebo: 0 }, '2026-12-25'), false); // sem placebo = pausa de verdade
 });
 
-test('histórico: semanas, lua, pular de propósito não quebra, esquecer zera', () => {
+test('histórico: conquista a cada 2 dias, selo aos 30, esquecer zera', () => {
   const m = [{ id: 1, uso: 'agendado', freq: 'diario', horarios: ['08:00'], dose: 1, inicio: '2026-11-01' }];
   const feitos = new Set(); for (let k = 0; k < 30; k++) feitos.add(somaDias('2026-11-01', k));
   let h = historico(m, (_, d) => feitos.has(d), '2026-11-30');
-  assert.deepEqual([h.st, h.sem.length, h.mes], [30, 4, ['2026-11-30']]);
+  assert.deepEqual([h.st, h.dois.length, h.mes], [30, 15, ['2026-11-30']]);
   h = historico(m, (_, d) => feitos.has(d), '2026-12-01');                 // hoje pendente: mantém 30
   assert.equal(h.st, 30);
   feitos.delete('2026-11-10');                                             // esqueceu dia 10
   h = historico(m, (_, d) => feitos.has(d), '2026-11-30');
-  assert.deepEqual([h.st, h.sem], [20, ['2026-11-07', '2026-11-17', '2026-11-24']]);
+  assert.deepEqual([h.st, h.dois.slice(0, 6)], [20, ['2026-11-02', '2026-11-04', '2026-11-06', '2026-11-08', '2026-11-12', '2026-11-14']]);
 });
 
 test('datas e fuso de São Paulo', () => {

@@ -47,8 +47,10 @@ test('estoque baixo avisa os dois, a partir das 10h', () => {
   assert.match(a[0].corpo, /Vitamina D dá pra só mais 3 dias/);
 });
 
-test('marco de 7 dias avisa o parceiro no dia', () => {
-  const m = { ...vit, inicio: '2026-11-26' };
+test('selo de 30 dias avisa o parceiro no dia', () => {
+  const m = { ...vit, inicio: '2026-11-03' };
   const a = planejar({ meds: [m], feito: () => true, hoje: '2026-12-02', agora: '20:00', comHistorico: true });
-  assert.ok(a.some(x => x.chave === 'm|2026-12-02' && x.para === 'parceiro' && /7 dias seguidos/.test(x.corpo)));
+  assert.ok(a.some(x => x.chave === 'm|2026-12-02' && x.para === 'parceiro' && /30 dias seguidos/.test(x.corpo)));
+  const m2 = { ...vit, inicio: '2026-11-29' }; // 4 dias: conquista do app, sem notificação
+  assert.ok(!planejar({ meds: [m2], feito: () => true, hoje: '2026-12-02', agora: '20:00', comHistorico: true }).some(x => x.chave.startsWith('m|')));
 });

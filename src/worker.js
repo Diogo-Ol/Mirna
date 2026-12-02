@@ -4,7 +4,7 @@ import { mensagem, enviar } from './push.js';
 import { planejar } from './avisos.js';
 
 const UNS = ['comprimido', 'cápsula', 'gotas', 'ml', 'sachê'];
-const ACESSORIOS = ['', 'laco', 'flor', 'oculos', 'cachecol', 'coroa', 'capa', 'lua'];
+const PARTES = ['cabeca', 'rosto', 'pescoco', 'corpo'], ITEM = /^[a-z0-9-]{1,24}$/;
 const DATA = /^\d{4}-\d{2}-\d{2}$/, HORA = /^([01]\d|2[0-3]):[0-5]\d$/, MES = /^\d{4}-(0[1-9]|1[0-2])$/, TOKEN = /^[A-Za-z0-9_-]{24,64}$/;
 
 const json = (o, status = 200, h = {}) =>
@@ -163,8 +163,9 @@ async function api(req, env, url, eu) {
 
   if (rota === 'POST /api/ajuste') {
     if (!princesa) return erro('só a princesa veste a Mirna', 403);
-    if (corpo.chave !== 'acessorio' || !ACESSORIOS.includes(corpo.valor)) return erro('ajuste inválido');
-    await env.DB.prepare('INSERT INTO ajustes (chave, valor) VALUES (?, ?) ON CONFLICT (chave) DO UPDATE SET valor = excluded.valor').bind(corpo.chave, corpo.valor).run();
+    const v = corpo.valor || {};
+    if (corpo.chave !== 'roupa' || typeof v !== 'object' || Object.entries(v).some(([p, i]) => !PARTES.includes(p) || (i && !ITEM.test(i)))) return erro('ajuste inválido');
+    await env.DB.prepare('INSERT INTO ajustes (chave, valor) VALUES (?, ?) ON CONFLICT (chave) DO UPDATE SET valor = excluded.valor').bind('roupa', JSON.stringify(v)).run();
     return json({ ok: true });
   }
 

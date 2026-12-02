@@ -47,17 +47,17 @@ export function diasDeEstoque(m, desde) {
 }
 export const estoqueBaixo = (m, desde) => { const d = diasDeEstoque(m, desde); return d != null && d <= 5; };
 
-// Sequência de dias sem esquecer e marcos (7 e 30 dias). feito(med, data, hora) = dose tomada ou pulada de propósito.
+// Sequência de dias sem esquecer e marcos: conquista a cada 2 dias, selo a cada 30. feito(med, data, hora) = dose tomada ou pulada de propósito.
 export function historico(meds, feito, hoje, limite = 200) {
   const ini = meds.filter(m => m.uso === 'agendado').map(m => m.inicio || hoje).sort()[0] || hoje, lim = somaDias(hoje, -limite);
-  let st = 0; const sem = [], mes = [];
+  let st = 0; const dois = [], mes = [];
   for (let d = ini > lim ? ini : lim; d <= hoje; d = somaDias(d, 1)) {
     const ag = agendaDoDia(meds, d);
     if (!ag.length) continue;
     const ok = ag.every(x => feito(x.med, d, x.hora));
     if (d === hoje && !ok) break;          // hoje ainda em andamento: nem conta, nem quebra
     if (!ok) { st = 0; continue; }
-    st++; if (st % 7 === 0) sem.push(d); if (st % 30 === 0) mes.push(d);
+    st++; if (st % 2 === 0) dois.push(d); if (st % 30 === 0) mes.push(d);
   }
-  return { st, sem, mes };
+  return { st, dois, mes };
 }
