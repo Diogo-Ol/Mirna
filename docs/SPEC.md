@@ -77,3 +77,13 @@ Barra inferior: **Hoje · Calendário · Estoque · Ajustes**
 
 ## Fora da v1
 Diário de sintomas, PDF pro médico, consultas/receitas, interação medicamentosa (não fazer), orientação de "esqueci a pílula" (é bula/médico), adiar lembrete, troca de fuso/viagem, foto do remédio, horário de silêncio, tema escuro, gráficos.
+
+## Recompensas (adicionado)
+- Sequência = dias seguidos sem **esquecer** (pular de propósito não quebra). Mesma regra do jardim.
+- A cada **7 dias**: selo da margarida dourada, a 7ª flor do jardim nasce dourada e a Mirna ganha um acessório
+  (1ª semana laço rosa · 2ª margarida na orelha · 3ª óculos de coração · 4ª cachecol lilás).
+- A cada **30 dias**: selo da lua, flor gigante cor-de-rosa, uma borboleta no jardim (até 3) e acessório especial
+  (1º mês coroa · 2º capa de rainha · 3º tiara de lua).
+- Tela **Conquistas** (tocar no jardim ou em "X dias sem esquecer"): selos, progresso e "Vestir a Mirna" (só a Lua escolhe).
+- Parceiro vê aviso na tela Hoje quando ela completa um marco (vira notificação na fase 2).
+- A princesa se chama **Luana**, apelido **Lua**: a Mirna alterna "princesa", "Lua" e "Luana".

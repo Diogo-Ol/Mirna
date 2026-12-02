@@ -21,3 +21,8 @@ CREATE TABLE IF NOT EXISTS doses (
   PRIMARY KEY (med, data, hora)
 );
 CREATE INDEX IF NOT EXISTS doses_data ON doses (data);
+-- preferências compartilhadas (ex.: acessório da Mirna)
+CREATE TABLE IF NOT EXISTS ajustes (
+  chave TEXT PRIMARY KEY,
+  valor TEXT NOT NULL
+);

@@ -2,6 +2,7 @@ import { hojeSP, horaSP, somaDias } from '../public/agenda.js';
 import ESTATICOS from './estaticos.js';
 
 const UNS = ['comprimido', 'cápsula', 'gotas', 'ml', 'sachê'];
+const ACESSORIOS = ['', 'laco', 'flor', 'oculos', 'cachecol', 'coroa', 'capa', 'lua'];
 const DATA = /^\d{4}-\d{2}-\d{2}$/, HORA = /^([01]\d|2[0-3]):[0-5]\d$/, MES = /^\d{4}-(0[1-9]|1[0-2])$/, TOKEN = /^[A-Za-z0-9_-]{24,64}$/;
 
 const json = (o, status = 200, h = {}) =>
@@ -59,7 +60,8 @@ async function api(req, env, url, eu) {
   if (rota === 'GET /api/estado') {
     const hoje = hojeSP();
     const { results: doses } = await env.DB.prepare('SELECT med, data, hora, st, em, motivo FROM doses WHERE data >= ? ORDER BY data, hora').bind(somaDias(hoje, -200)).all();
-    return json({ eu: eu.papel, hoje, agora: horaSP(), meds: await medsDe(env), doses });
+    const { results: aj } = await env.DB.prepare('SELECT chave, valor FROM ajustes').all();
+    return json({ eu: eu.papel, hoje, agora: horaSP(), meds: await medsDe(env), doses, ajustes: Object.fromEntries(aj.map(a => [a.chave, a.valor])) });
   }
 
   if (rota === 'POST /api/dose' || rota === 'DELETE /api/dose') {
@@ -116,6 +118,13 @@ async function api(req, env, url, eu) {
   if (rota === 'POST /api/med/arquivar') {
     const id = int(corpo.id, 1, 1e9);
     await env.DB.prepare("UPDATE meds SET dados = json_set(dados, '$.arq', ?) WHERE id = ?").bind(corpo.arq ? 1 : 0, id).run();
+    return json({ ok: true });
+  }
+
+  if (rota === 'POST /api/ajuste') {
+    if (!princesa) return erro('só a princesa veste a Mirna', 403);
+    if (corpo.chave !== 'acessorio' || !ACESSORIOS.includes(corpo.valor)) return erro('ajuste inválido');
+    await env.DB.prepare('INSERT INTO ajustes (chave, valor) VALUES (?, ?) ON CONFLICT (chave) DO UPDATE SET valor = excluded.valor').bind(corpo.chave, corpo.valor).run();
     return json({ ok: true });
   }
 

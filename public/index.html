@@ -347,6 +347,31 @@ label.f{display:block;margin-top:14px;font-weight:800;font-size:14px;color:var(-
 #lista{padding-bottom:76px}
 .ph h2{font-size:clamp(19px,6vw,24px)}
 .seg button{line-height:1.15;padding:0 4px}
+/* recompensas */
+#cat .acc,#cat .accb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cat.walking .acc,#cat.walking .accb,#cat.sleep .acc,#cat.sleep .accb{display:none}
+#cat.vestida .crw{display:none!important}
+.selos{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.selo{background:#fff;border-radius:18px;padding:10px 4px 8px;text-align:center;font-size:12px;font-weight:800;color:var(--ink2);animation:up .35s var(--ease) both}
+.selo svg{width:58px;height:64px;display:block;margin:0 auto 4px}
+.selo small{display:block;color:var(--mut);font-weight:700}
+.selo.bloq{opacity:.5}.selo.bloq svg{filter:grayscale(1)}
+.vest{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.vest button{background:#fff;border:2px solid transparent;border-radius:18px;padding:8px 4px;font-weight:800;font-size:12px;color:var(--ink2);line-height:1.2;transition:border-color .25s,background .25s,transform .15s}
+.vest button:active{transform:scale(.95)}
+.vest button.on{border-color:var(--pri);background:#F3EAFD}
+.vest button[disabled]{opacity:.55}
+.vest svg{width:62px;height:74px;display:block;margin:0 auto 4px}
+.vest small{display:block;color:var(--mut);font-weight:700;margin-top:2px}
+.prog{height:10px;border-radius:9px;background:#F1E6FC;overflow:hidden;margin:6px 0 12px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--peri),var(--sky));border-radius:9px;transition:width 1s var(--ease)}
+.ganhou{margin-top:12px;background:#fff;border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;text-align:left;box-shadow:0 8px 20px rgba(95,97,201,.15)}
+.ganhou svg{width:54px;height:64px;flex:none}
+.borb{animation:voa var(--v,12s) ease-in-out infinite alternate}
+.borb .asa{transform-box:fill-box;transform-origin:100% 50%;animation:bate .2s ease-in-out infinite alternate}
+.borb .asa2{transform-origin:0 50%}
+@keyframes voa{0%{transform:translate(20px,20px)}25%{transform:translate(105px,6px)}50%{transform:translate(185px,22px)}75%{transform:translate(255px,4px)}100%{transform:translate(300px,18px)}}
+@keyframes bate{to{transform:scaleX(.25)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -444,6 +469,15 @@ label.f{display:block;margin-top:14px;font-weight:800;font-size:14px;color:var(-
   <symbol id="i-menos" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-mais2" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-fechar" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="daisy-ouro" viewBox="0 0 40 40"><g fill="#FFE9A8" stroke="#E8B93A" stroke-width=".9"><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(0 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(45 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(90 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(135 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(180 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(225 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(270 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(315 20 20)"/></g><circle cx="20" cy="20" r="6" fill="#F2A81D"/></symbol>
+<symbol id="daisy-rosa" viewBox="0 0 40 40"><g fill="#F9CFDD" stroke="#E79AB4" stroke-width=".9"><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(0 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(45 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(90 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(135 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(180 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(225 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(270 20 20)"/><ellipse cx="20" cy="8" rx="4.5" ry="8" transform="rotate(315 20 20)"/></g><circle cx="20" cy="20" r="6" fill="#F6C945"/></symbol>
+  <symbol id="a-laco" viewBox="0 0 100 120"><path d="M68 24 57 17q-3 7 0 14zM68 24l11-7q3 7 0 14z" fill="#F28DB2" stroke="#D9658F" stroke-width="1.5" stroke-linejoin="round"/><circle cx="68" cy="24" r="3.6" fill="#D9658F"/></symbol>
+  <symbol id="a-flor" viewBox="0 0 100 120"><use href="#daisy" x="13" y="9" width="22" height="22"/></symbol>
+  <symbol id="a-oculos" viewBox="0 0 100 120"><g fill="rgba(247,168,192,.55)" stroke="#E0679A" stroke-width="1.8" stroke-linejoin="round"><path d="M39 54c-9-5-9-13-4-14 2 0 3 1 4 3 1-2 2-3 4-3 5 1 5 9-4 14z"/><path d="M61 54c-9-5-9-13-4-14 2 0 3 1 4 3 1-2 2-3 4-3 5 1 5 9-4 14z"/></g><path d="M44 44q6-3 12 0" stroke="#E0679A" stroke-width="1.8" fill="none"/></symbol>
+  <symbol id="a-cachecol" viewBox="0 0 100 120"><rect x="29" y="63" width="42" height="9" rx="4.5" fill="#9FA1FF"/><path d="M57 68h8l2 20h-8z" fill="#9FA1FF"/><path d="M35 64v7M41 64v7M47 64v7M60 76h5M61 82h5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></symbol>
+  <symbol id="a-coroa" viewBox="0 0 100 120"><use href="#crown" x="35" y="5" width="30" height="17"/></symbol>
+  <symbol id="a-capa" viewBox="0 0 100 120"><path d="M33 66q-16 26-13 50h60q3-24-13-50z" fill="#5F61C9"/><path d="M36 69q-11 22-9 45h46q2-23-9-45z" fill="#F7A8C0" opacity=".55"/><circle cx="50" cy="67" r="3.5" fill="#F6C945"/></symbol>
+  <symbol id="a-lua" viewBox="0 0 100 120"><path d="M47 8a9 9 0 1 0 7 15 7 7 0 1 1-7-15z" fill="#F6E27A" stroke="#E0A92E" stroke-width="1.2"/><circle cx="59" cy="10" r="1.7" fill="#F6E27A"/><circle cx="37" cy="13" r="1.3" fill="#F6E27A"/></symbol>
   <symbol id="i-olho" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
 </defs></svg>
 
@@ -451,12 +485,14 @@ label.f{display:block;margin-top:14px;font-weight:800;font-size:14px;color:var(-
   <div class="sbar"><span id="clock">12:00</span><svg width="44" height="12" viewBox="0 0 44 12" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g><rect x="22.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="24.5" y="3" width="12" height="6" rx="1.5" fill="currentColor"/></svg></div>
   <main class="view" id="view"></main>
   <div id="catL" aria-hidden="true"><div id="cat" title="Mirna"><div class="cs">
+   <svg class="accb" viewBox="0 0 100 120"><use/></svg>
    <svg class="sit" viewBox="0 0 100 120"><path class="tail" d="M70 110c16-2 20-18 13-32" fill="none" stroke="#2A2433" stroke-width="8" stroke-linecap="round"/>
     <path d="M27 113c-5-18-2-38 10-48h26c12 10 15 30 10 48z" fill="#2A2433"/><ellipse cx="38" cy="113" rx="7" ry="4.5" fill="#2A2433"/><ellipse cx="62" cy="113" rx="7" ry="4.5" fill="#2A2433"/>
     <g id="headN" transform="translate(8 0) scale(.84)"><use href="#ears" width="100" height="100"/>
      <g class="blink" style="transform-box:fill-box;transform-origin:center"><circle cx="37" cy="55" r="9" fill="#F6E27A"/><circle cx="63" cy="55" r="9" fill="#F6E27A"/>
       <g id="pup"><ellipse cx="37" cy="56" rx="3.2" ry="6" fill="#2A2433"/><ellipse cx="63" cy="56" rx="3.2" ry="6" fill="#2A2433"/><circle cx="40" cy="51" r="2" fill="#fff"/><circle cx="66" cy="51" r="2" fill="#fff"/></g></g></g>
     <use id="headAlt" href="#m-happy" x="8" y="0" width="84" height="84" style="display:none"/></svg>
+   <svg class="acc" viewBox="0 0 100 120"><use/></svg>
    <svg class="curl" viewBox="0 0 140 90"><use href="#m-curl"/></svg>
    <svg class="crw"><use href="#crown"/></svg>
    <svg class="topv" viewBox="0 0 60 84"><path class="ttail" d="M30 60c0 8 7 12 4 20" fill="none" stroke="#2A2433" stroke-width="5.5" stroke-linecap="round"/>
@@ -519,7 +555,7 @@ const ativos=()=>S.meds.filter(m=>!m.arq);
 async function chamar(metodo,url,corpo){const r=await fetch(url,{method:metodo,headers:{'content-type':'application/json'},body:corpo?JSON.stringify(corpo):undefined});
  const j=await r.json().catch(()=>({}));if(r.status===401){S.eu=null;semAcesso();throw new Error('Sem acesso')}if(!r.ok)throw new Error(j.erro||'Não consegui salvar');return j}
 function falhou(e){toast(e.message+'. Tenta de novo?',null,'m-worried');carregar().then(()=>render(false))}
-async function carregar(){const j=await chamar('GET','/api/estado');S.eu=j.eu;S.meds=j.meds;S.reg=new Map(j.doses.map(d=>[chave(d.med,d.data,d.hora),d]));calcDoses()}
+async function carregar(){const j=await chamar('GET','/api/estado');S.ajustes=j.ajustes||{};S.eu=j.eu;S.meds=j.meds;S.reg=new Map(j.doses.map(d=>[chave(d.med,d.data,d.hora),d]));calcDoses()}
 function inicioHist(){const ds=S.meds.filter(m=>m.uso==='agendado').map(m=>m.inicio||HOJE).sort();return ds[0]||HOJE}
 function esqueceu(ds,h){return ds<HOJE||(ds===HOJE&&minutos(h)+60<=minutos(agora()))}
 function sequencia(){let n=0;const ini=inicioHist(),lim=somaDias(HOJE,-200); // shortcut: histórico de até 200 dias e agenda atual aplicada ao passado
@@ -540,7 +576,24 @@ let nt;function notify(txt,onTap){const n=$('#notif');n.querySelector('p').textC
 function sheet(html){$('#sheet .pn').innerHTML='<div class="grab"></div>'+html;$('#sheet').classList.add('on');setTimeout(()=>$('#sheet .pn button, #sheet .pn input')?.focus(),350)}
 const closeSheet=()=>$('#sheet').classList.remove('on');
 function react(mood='m-happy'){setSit(mood);cat.classList.remove('hop');void cat.offsetWidth;cat.classList.add('hop');clearTimeout(cat._t);cat._t=setTimeout(()=>setSit(humorS()),1900)}
-function celebrate(){const c=$('#cel');c.innerHTML=`<div><svg class="m" viewBox="0 0 100 130" aria-hidden="true"><use href="#m-sit" y="10" width="100" height="120"/><use href="#crown" x="36" y="2" width="28" height="16"/></svg><h2>Tudo tomado hoje!</h2><p class="sub">A Mirna tá muito orgulhosa, ${voc()}.</p><p class="sub" style="font-size:12px;margin-top:14px">toque pra fechar</p></div>`;
+const ACESS=[['laco','Laço rosa','sem',1],['flor','Margarida na orelha','sem',2],['oculos','Óculos de coração','sem',3],['cachecol','Cachecol lilás','sem',4],['coroa','Coroa de princesa','mes',1],['capa','Capa de rainha','mes',2],['lua','Tiara de lua','mes',3]];
+// percorre o histórico: cada 7 dias seguidos = selo da semana, cada 30 = selo da lua. Pular de propósito não quebra.
+function historico(){let st=0;const sem=[],mes=[];for(let d=inicioHist();d<=HOJE;d=somaDias(d,1)){const ag=agendaDoDia(S.meds,d);if(!ag.length)continue;
+  const ok=ag.every(x=>reg(x.med,d,x.hora));if(d===HOJE&&!ok)break;if(!ok){st=0;continue}st++;if(st%7===0)sem.push(d);if(st%30===0)mes.push(d)}return{st,sem,mes}}
+const liberado=(a,h)=>(a[2]==='sem'?h.sem.length:h.mes.length)>=a[3];
+const gatoCom=(a,w=100)=>`<svg viewBox="0 0 100 120" aria-hidden="true">${a==='capa'?'<use href="#a-capa"/>':''}<use href="#m-sit"/>${a&&a!=='capa'?`<use href="#a-${a}"/>`:''}</svg>`;
+function vestir(){const a=S.ajustes?.acessorio||'';cat.querySelector('.acc use').setAttribute('href',a&&a!=='capa'?'#a-'+a:'');cat.querySelector('.accb use').setAttribute('href',a==='capa'?'#a-capa':'');cat.classList.toggle('vestida',a==='coroa')}
+const SELO=(tipo,n)=>tipo==='sem'?`<svg viewBox="0 0 60 66" aria-hidden="true"><path d="M19 44l-6 20 9-5 5 7 4-19zM41 44l6 20-9-5-5 7-4-19z" fill="#9FA1FF"/><circle cx="30" cy="28" r="26" fill="#EBD6FB" stroke="#9FA1FF" stroke-width="3"/><circle cx="30" cy="28" r="20" fill="#fff" stroke="#B5BAFF" stroke-width="1.5" stroke-dasharray="3 3"/><use href="#daisy-ouro" x="17" y="9" width="26" height="26"/><text x="30" y="47" text-anchor="middle" font-family="Fredoka,Nunito" font-weight="700" font-size="8.5" fill="#47488F">${n}ª semana</text></svg>`
+ :`<svg viewBox="0 0 60 66" aria-hidden="true"><path d="M19 44l-6 20 9-5 5 7 4-19zM41 44l6 20-9-5-5 7-4-19z" fill="#F7A8C0"/><circle cx="30" cy="28" r="26" fill="#2F3060" stroke="#F6C945" stroke-width="3"/><path d="M33 10a14 14 0 1 0 9 23 11 11 0 1 1-9-23z" fill="#F6E27A"/><circle cx="19" cy="17" r="1.6" fill="#F6E27A"/><circle cx="42" cy="15" r="1.2" fill="#fff"/><circle cx="16" cy="32" r="1" fill="#fff"/><text x="30" y="49" text-anchor="middle" font-family="Fredoka,Nunito" font-weight="700" font-size="8.5" fill="#F6E27A">${n}º mês</text></svg>`;
+function celebrate(){const h=historico(),marco=h.st&&h.st%30===0?'mes':h.st&&h.st%7===0?'sem':null;
+ if(marco){const n=h[marco].length,novo=ACESS.find(a=>a[2]===marco&&a[3]===n),c=$('#cel');
+  c.innerHTML=`<div style="padding:0 22px">${SELO(marco,n).replace('<svg','<svg class="m" style="width:150px;height:166px"')}<h2>${marco==='mes'?`Um mês inteirinho, ${voc()}!`:`Uma semana inteirinha, ${voc()}!`}</h2><p class="sub">${h.st} dias seguidos sem esquecer. ${marco==='mes'?'Você ganhou o selo da lua':'Você ganhou o selo da margarida dourada'}.</p>
+   ${novo?`<div class="ganhou">${gatoCom(novo[0])}<div><b>A Mirna ganhou: ${novo[1]}!</b><button class="btn pri" style="margin-top:8px" data-act="vestir-ja" data-v="${novo[0]}">Colocar na Mirna</button></div></div>`:''}
+   <p class="sub" style="font-size:12px;margin-top:14px">toque pra fechar</p></div>`;
+  if(!RM)for(let k=0;k<30;k++){const f=document.createElementNS('http://www.w3.org/2000/svg','svg');f.setAttribute('class','fall');f.innerHTML=`<use href="#${k%3?'daisy':marco==='mes'?'daisy-rosa':'daisy-ouro'}"/>`;f.style.left=Math.random()*100+'%';f.style.animationDuration=2.2+Math.random()*2+'s';f.style.animationDelay=Math.random()*1.4+'s';c.appendChild(f)}
+  c.classList.add('on');return}
+ celebrateSimples()}
+function celebrateSimples(){const c=$('#cel');c.innerHTML=`<div><svg class="m" viewBox="0 0 100 130" aria-hidden="true"><use href="#m-sit" y="10" width="100" height="120"/><use href="#crown" x="36" y="2" width="28" height="16"/></svg><h2>Tudo tomado hoje!</h2><p class="sub">A Mirna tá muito orgulhosa, ${voc()}.</p><p class="sub" style="font-size:12px;margin-top:14px">toque pra fechar</p></div>`;
  if(!RM)for(let k=0;k<22;k++){const f=document.createElementNS('http://www.w3.org/2000/svg','svg');f.setAttribute('class','fall');f.innerHTML='<use href="#daisy"/>';f.style.left=Math.random()*100+'%';f.style.animationDuration=2.2+Math.random()*2+'s';f.style.animationDelay=Math.random()*1.2+'s';c.appendChild(f)}
  c.classList.add('on')}
 
@@ -613,13 +666,15 @@ async function trocarAba(t){const id=++transId;setTimeout(()=>{if(transId===id)t
 /* ---------- telas ---------- */
 const FLOR=`<svg class="bloom" viewBox="0 0 22 30" aria-hidden="true"><path class="stem" d="M11 29C11 22 12 18 11 12" fill="none" stroke="#6BAA75" stroke-width="2" stroke-linecap="round"/><path class="leaf" d="M11 23c-4-1-6-4-6-6 3 0 5 2 6 6z" fill="#8CCB8F"/><g class="head"><use href="#daisy" x="2" y="1" width="18" height="18"/></g></svg>`;
 const rnd=k=>{const x=Math.sin(k*91.7)*43758.5;return x-Math.floor(x)};
-function jardim(n,novo){let f='';for(let k=0;k<n;k++){const x=12+k*(296/Math.max(n,24))+rnd(k)*5,h=12+rnd(k+7)*16,sz=11+rnd(k+3)*4,nv=novo&&k===n-1;
-  f+=`<g class="fl${nv?' novo':''}" style="--d:${(2.6+rnd(k+11)*1.8).toFixed(2)}s;animation-delay:${nv?'0s,1s':(-rnd(k+5)*3).toFixed(2)+'s'}"><path d="M${x.toFixed(1)} 56q${(rnd(k+2)*4-2).toFixed(1)} ${(-h/2).toFixed(1)} 0 ${(-h).toFixed(1)}" stroke="#6BAA75" stroke-width="1.6" fill="none"/><use href="#daisy" x="${(x-sz/2).toFixed(1)}" y="${(56-h-sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}"/></g>`}
- return `<button class="jardim" id="jardim" data-act="jardim" aria-label="Jardim: ${n} margaridas, uma por dia sem esquecer"><svg viewBox="0 0 320 58" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 58V46q40-9 80-1t80-2 80 1 80-4v18z" fill="#CFF3D6"/><path d="M0 58v-6q50-6 110 0t110-1 100 2v5z" fill="#BCEBC5"/>${f}</svg></button>`}
+function jardim(n,novo,borb=0){let f='';const ini=Math.max(0,n-36),vis=n-ini;for(let k=ini;k<n;k++){const j=k-ini,esp=(k+1)%30===0?'daisy-rosa':(k+1)%7===0?'daisy-ouro':'daisy',x=12+j*(296/Math.max(vis,24))+rnd(k)*5,h=12+rnd(k+7)*16+(esp==='daisy'?0:5),sz=(11+rnd(k+3)*4)*(esp==='daisy-rosa'?1.7:esp==='daisy-ouro'?1.3:1),nv=novo&&k===n-1;
+  f+=`<g class="fl${nv?' novo':''}" style="--d:${(2.6+rnd(k+11)*1.8).toFixed(2)}s;animation-delay:${nv?'0s,1s':(-rnd(k+5)*3).toFixed(2)+'s'}"><path d="M${x.toFixed(1)} 56q${(rnd(k+2)*4-2).toFixed(1)} ${(-h/2).toFixed(1)} 0 ${(-h).toFixed(1)}" stroke="#6BAA75" stroke-width="1.6" fill="none"/><use href="#${esp}" x="${(x-sz/2).toFixed(1)}" y="${(56-h-sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}"/></g>`}
+ for(let b=0;b<borb;b++)f+=`<g class="borb" style="--v:${11+b*3}s;animation-delay:${-b*4}s"><ellipse class="asa" cx="-3" cy="0" rx="4" ry="5" fill="${['#F7A8C0','#AEE2FF','#F6E27A'][b]}"/><ellipse class="asa asa2" cx="3" cy="0" rx="4" ry="5" fill="${['#B5BAFF','#F7A8C0','#B5BAFF'][b]}"/><rect x="-.6" y="-4" width="1.2" height="8" rx=".6" fill="#2A2433"/></g>`;
+ return `<button class="jardim" id="jardim" data-act="conquistas" aria-label="Jardim: ${n} margaridas, uma por dia sem esquecer. Abrir conquistas"><svg viewBox="0 0 320 58" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 58V46q40-9 80-1t80-2 80 1 80-4v18z" fill="#CFF3D6"/><path d="M0 58v-6q50-6 110 0t110-1 100 2v5z" fill="#BCEBC5"/>${f}</svg></button>`}
 const atrasoTxt=n=>n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'');
 const saudacao=()=>{const h=+agora().slice(0,2);return h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'};
 const dataLonga=d=>`${SEMX[diaSemana(d)]}, ${+d.slice(8)} de ${MESES[+d.slice(5,7)-1]}`;
 function telaHoje(){
+ const H=historico(),ult=[...H.sem,...H.mes].sort().pop(),aviso=parc()&&ult&&ult>=somaDias(HOJE,-1)?`<div class="ban part" style="border-style:solid;border-color:#F6C945;background:#FFFBEA">${ic('i-sequencia')}<span>A Lua completou <b>${H.st} dias seguidos</b> sem esquecer! Manda um carinho pra ela.</span></div>`:'';
  const done=S.doses.filter(d=>d.st!=='pend').length,tot=S.doses.length,all=done===tot,C=2*Math.PI*27,flores=S.streak+(all&&tot?1:0);
  const bans=S.meds.filter(baixo).map(m=>{const n=dias(m);return `<div class="ban low">${ic('i-carrinho')}<span><b>${esc(m.nome)}</b> acabando: dá pra ${n} ${n===1?'dia':'dias'}</span></div>`}).join('')
   +S.meds.filter(vence).map(m=>`<div class="ban exp">${ic('i-validade')}<span><b>${esc(m.nome)}</b> ${m.validade<HOJE.slice(0,7)?'está vencido':'vence em '+nomeMes(m.validade)}</span></div>`).join('');
@@ -637,8 +692,8 @@ function telaHoje(){
  return `<div class="top"><div><h1>${parc()?'Dia da Lua':saudacao()+', '+vocDia()}</h1><div class="sub">${dataLonga(HOJE)}</div></div></div>
  ${parc()?`<div class="ban part">${ic('i-olho')}<span>Você está vendo como <b>parceiro</b>. Só a Lua marca as doses.</span></div>`:''}
  <div class="hero" data-perch><div class="hrow"><div class="ring"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="27" stroke="rgba(255,255,255,.45)"/><circle class="fg" id="ringfg" cx="33" cy="33" r="27" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${tot?C*(1-done/tot):C}"/></svg><b>${tot?done+'/'+tot:'—'}</b></div>
- <div><div class="big">${!tot?'Dia livre':all?'Tudo certo hoje!':done+' de '+tot+' doses'}</div><small>${ic('i-hoje')}${flores} ${flores===1?'dia':'dias'} sem esquecer</small></div></div>${jardim(flores,all&&tot&&S.novaFlor)}</div>
- ${bans}<div class="sec">Hoje</div>${doses}${vazio}${prn?`<div class="sec">Se precisar</div>${prn}`:''}`}
+ <div><div class="big">${!tot?'Dia livre':all?'Tudo certo hoje!':done+' de '+tot+' doses'}</div><button class="link" data-act="conquistas" style="color:inherit;text-decoration:none;font-size:13px;display:flex;align-items:center;gap:5px;margin-top:3px;padding:0">${ic('i-hoje')}${flores} ${flores===1?'dia':'dias'} sem esquecer ${ic('i-avanca')}</button></div></div>${jardim(flores,all&&tot&&S.novaFlor,Math.min(3,H.mes.length))}</div>
+ ${aviso}${bans}<div class="sec">Hoje</div>${doses}${vazio}${prn?`<div class="sec">Se precisar</div>${prn}`:''}`}
 
 function statusDia(ds){const fut=ds>HOJE;
  const rows=agendaDoDia(S.meds,ds).map(x=>{const m=med(x.med),r=reg(x.med,ds,x.hora);let st=r?r.st:esqueceu(ds,x.hora)?'miss':'f';if(fut)st='f';
@@ -688,17 +743,17 @@ function telaAjustes(){
  <div class="set" data-perch><h3>Notificações</h3><p>Os lembretes no celular chegam na próxima etapa do app. Por enquanto a Mirna avisa aqui dentro, com o app aberto.</p></div>
  <div class="set"><h3>Transição com a Mirna</h3><p>Ela anda pela tela pra trocar de aba.</p><div class="seg" role="group">${[[1,'Ligada'],[0,'Desligada']].map(([v,t])=>`<button class="${+S.transMirna===v?'on':''}" data-act="trans" data-v="${v}">${t}</button>`).join('')}</div></div>
  ${parc()?`<div class="set"><h3>Acesso</h3><p>Cada link novo desliga o anterior.</p><div class="list"><button data-act="link" data-v="princesa">${ic('i-link')}Gerar novo link da Lua</button><button data-act="link" data-v="parceiro">${ic('i-link')}Gerar novo link meu</button></div></div>`:''}
- <div class="set"><div class="list"><a href="/api/exportar" download style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed #E3D2FA;color:inherit;text-decoration:none;font-weight:700;font-size:15px">${ic('i-baixar')}Exportar dados</a><button data-act="onb">${ic('i-seprecisar')}Rever boas-vindas</button></div></div>`}
+ <div class="set"><div class="list"><a href="/api/exportar" download style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed #E3D2FA;color:inherit;text-decoration:none;font-weight:700;font-size:15px">${ic('i-baixar')}Exportar dados</a><button data-act="conquistas">${ic('i-sequencia')}Conquistas</button><button data-act="onb">${ic('i-seprecisar')}Rever boas-vindas</button></div></div>`}
 
 const TELAS={hoje:telaHoje,cal:telaCal,estoque:telaEstoque,ajustes:telaAjustes};
 function render(anim=true,arg){if(!S.eu)return;const v=$('#view');v.innerHTML=TELAS[S.tab](arg)+(S.tab==='estoque'?`<button class="btn pri fab" data-act="novo" data-perch>${ic('i-mais')}Adicionar</button>`:'');
  if(anim){v.classList.remove('in');void v.offsetWidth;v.classList.add('in')}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!moving&&!hidden&&cat.classList.contains('ready')){poleiro();seguir()}const r=$('#ringfg');if(r)r.style.strokeDashoffset=r.dataset.to;document.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')}));
- coroa();if(!moving)setSit(humorS());
+ coroa();vestir();if(!moving)setSit(humorS());
  $('#tabs').innerHTML=[['hoje','i-hoje','Hoje'],['cal','i-cal','Calendário'],['estoque','i-estoque','Estoque'],['ajustes','i-ajustes','Ajustes']].map(([t,i,n])=>`<button class="tab ${S.tab===t?'on':''}" data-act="tab" data-t="${t}" ${S.tab===t?'aria-current="page"':''}>${ic(i)}${n}</button>`).join('')}
 
 /* ---------- páginas empurradas ---------- */
-function abrir(html){sair();const p=$('#page');p.innerHTML=html;p.scrollTop=0;p.classList.add('on');$('#view').classList.add('behind');requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#page .bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')))}
+function abrir(html){sair();const p=$('#page');p.innerHTML=html;p.scrollTop=0;p.classList.add('on');$('#view').classList.add('behind');requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#page .bar i[data-w],#page .prog i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')))}
 function fechar(){S.pagina=null;$('#page').classList.remove('on');$('#view').classList.remove('behind');render(false);setTimeout(voltar,250)}
 let compra=0;
 function adesaoMes(m){let t=0,ok=0;for(let d=HOJE.slice(0,8)+'01';d<HOJE;d=somaDias(d,1))if(tomaNoDia(m,d))for(const h of m.horarios){t++;if(reg(m.id,d,h)?.st==='tomei')ok++}return[ok,t]}
@@ -716,6 +771,15 @@ function detalhe(id){S.pagina={tipo:'detalhe',id};const m=med(id);compra=m.freq=
  ${t?`<div class="sec">Este mês</div><div class="rows"><div class="row mini"><div class="ring"><svg viewBox="0 0 56 56"><circle class="bgc" cx="28" cy="28" r="22"/><circle class="fg" cx="28" cy="28" r="22" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-ok/t)}"/></svg><b>${Math.round(ok/t*100)}%</b></div><span>${ok} de ${t} doses tomadas em ${MESES[+HOJE.slice(5,7)-1]}</span></div></div>`:''}
  <button class="btn white wide" data-act="arq" data-id="${m.id}">${ic('i-arquivo')}${m.arq?'Desarquivar':'Arquivar'}</button>`)}
 
+function conquistas(){S.pagina={tipo:'conquistas'};const h=historico(),a=S.ajustes?.acessorio||'',ps=h.st%7,pm=h.st%30;
+ const selos=[...h.mes.map((d,i)=>['mes',i+1,d]),...h.sem.map((d,i)=>['sem',i+1,d])].sort((x,y)=>y[2].localeCompare(x[2])||(x[0]==='mes'?-1:1));
+ abrir(`<div class="ph"><button class="round" data-act="back" aria-label="Voltar">${ic('i-volta')}</button><h2>Conquistas</h2></div>
+ <div class="bigc"><div style="width:110px;height:132px;margin:0 auto">${gatoCom(a)}</div><div class="qty"><b>${h.st}</b><span>${h.st===1?'dia seguido':'dias seguidos'} sem esquecer</span></div>
+  <div style="text-align:left;margin-top:12px;font-size:13px;font-weight:800;color:var(--ink2)">Próxima margarida dourada: ${ps}/7<div class="prog"><i data-w="${ps/7*100}"></i></div>Próximo selo da lua: ${pm}/30<div class="prog"><i data-w="${pm/30*100}"></i></div></div></div>
+ <div class="sec">Selos</div><div class="selos">${selos.map(([t,n,d],k)=>`<div class="selo" style="animation-delay:${k*40}ms">${SELO(t,n)}${t==='mes'?'Lua':'Semana'}<small>${dm(d)}</small></div>`).join('')}
+  <div class="selo bloq">${SELO('sem',h.sem.length+1)}Semana<small>faltam ${7-ps}</small></div><div class="selo bloq">${SELO('mes',h.mes.length+1)}Lua<small>faltam ${30-pm}</small></div></div>
+ <div class="sec">Vestir a Mirna</div><div class="vest">${[['','Sem nada','sem',0],...ACESS].map(x=>{const ok=!x[0]||liberado(x,h);return `<button data-act="vestir" data-v="${x[0]}" class="${a===x[0]?'on':''}" ${ok&&!parc()?'':'disabled'} aria-pressed="${a===x[0]}">${gatoCom(x[0])}${x[1]}${ok?'':`<small>${x[2]==='sem'?x[3]+'ª semana':x[3]+'º mês'}</small>`}</button>`}).join('')}</div>
+ <p class="sub" style="margin:16px 4px 0;font-size:13px">Cada dia sem esquecer vira uma margarida. A cada 7 dias seguidos vem um selo e um presente pra Mirna; a cada 30, um selo da lua e uma borboleta no jardim. Pular de propósito não quebra a sequência.</p>`)}
 let F;
 function form(id){S.pagina={tipo:'form',id};const m=id?med(id):null;F={nome:'',un:'comprimido',dose:1,estoque:'',uso:'agendado',horarios:['08:00'],freq:'diario',dias:[1,2,3,4,5],ciclo:[21,7],ciclo_inicio:HOJE,intervalo:6,validade:'',obs:'',inicio:HOJE,fim:'',...(m?JSON.parse(JSON.stringify(m)):{})};
  F.estoque=F.estoque??'';F.placeboS=F.placebo?'1':'0';F.duracao=F.fim?'data':'continuo';F.validade=F.validade||'';F.fim=F.fim||'';F.inicio=F.inicio||HOJE;F.horarios=F.horarios||['08:00'];F.dias=F.dias||[1,2,3,4,5];F.ciclo=F.ciclo||[21,7];F.ciclo_inicio=F.ciclo_inicio||HOJE;F.intervalo=F.intervalo||6;F.dose=F.dose||1;
@@ -816,6 +880,9 @@ const A={
   e.disabled=true;try{const m=await chamar('POST','/api/med',{...F,id:F.id||undefined});const k=S.meds.findIndex(x=>x.id===m.id);if(k<0)S.meds.push(m);else S.meds[k]=m;calcDoses();burst(e);fechar();toast(`${m.nome} salvo!`)}
   catch(err){e.disabled=false;toast(err.message,null,'m-worried')}},
  trans:e=>{S.transMirna=e.dataset.v==='1';loc.set('mirna-trans',S.transMirna);render(false)},
+ conquistas:()=>conquistas(),
+ vestir:e=>{if(parc())return;const v=e.dataset.v;S.ajustes.acessorio=v;vestir();const p=$('#page'),st=p.scrollTop;conquistas();p.scrollTop=st;toast(v?'A Mirna amou!':'A Mirna tá à vontade',null,'m-happy');chamar('POST','/api/ajuste',{chave:'acessorio',valor:v}).catch(falhou)},
+ 'vestir-ja':e=>{S.ajustes.acessorio=e.dataset.v;vestir();A['cel-close']();chamar('POST','/api/ajuste',{chave:'acessorio',valor:e.dataset.v}).catch(falhou)},
  jardim:()=>{const n=S.streak+(todas()&&S.doses.length?1:0);fala(n?`${n} ${n===1?'margarida':'margaridas'}! Uma pra cada dia sem esquecer`:'Cada dia sem esquecer vira uma margarida aqui','m-happy')},
  link:e=>{const para=e.dataset.v;sheet(`<svg class="sm" aria-hidden="true"><use href="#m-worried"/></svg><h2>Gerar link novo ${para==='princesa'?'da Lua':'seu'}?</h2><p class="sub">O link antigo para de funcionar na hora.</p><button class="btn pri wide" data-act="link-ok" data-v="${para}">${ic('i-link')}Gerar e copiar</button><button class="btn white wide" data-act="close">Cancelar</button>`)},
  'link-ok':async e=>{try{const {url}=await chamar('POST','/api/link',{para:e.dataset.v});await navigator.clipboard?.writeText(url).catch(()=>{});
@@ -834,7 +901,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 document.addEventListener('input',salvarLogo,true);document.addEventListener('scroll',salvarLogo,true);
 function restaurar(o){S.tab=o.tab||'hoje';S.ym=o.ym||null;S.sel=o.sel||null;S.filtro=o.filtro||'todos';S.busca=o.busca||'';render(false);
  requestAnimationFrame(()=>{V.scrollTop=o.sv||0;const pg=o.pagina;if(!pg||(pg.id&&!med(pg.id)))return;
-  if(pg.tipo==='detalhe')detalhe(pg.id);else{form(pg.id);if(o.F){F={...F,...o.F};refazForm()}}
+  if(pg.tipo==='detalhe')detalhe(pg.id);else if(pg.tipo==='conquistas')conquistas();else{form(pg.id);if(o.F){F={...F,...o.F};refazForm()}}
   requestAnimationFrame(()=>$('#page').scrollTop=o.sp||0)})}
 document.addEventListener('click',ev=>{salvarLogo();if(ev.target.closest('#notif')){const n=$('#notif');n.classList.remove('on');n._tap&&n._tap();return}const e=ev.target.closest('[data-act]');if(e&&A[e.dataset.act])A[e.dataset.act](e)});
 document.addEventListener('input',ev=>{if(ev.target.id==='q'){S.busca=ev.target.value;const tmp=document.createElement('div');tmp.innerHTML=telaEstoque();$('#lista').innerHTML=tmp.querySelector('#lista').innerHTML;document.querySelectorAll('#lista .bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')}});
