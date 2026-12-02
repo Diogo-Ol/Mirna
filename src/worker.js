@@ -73,9 +73,11 @@ async function relogio(env, quando, origem) {
   const { results: doses } = await env.DB.prepare('SELECT med, data, hora FROM doses WHERE data >= ?').bind(somaDias(hoje, comHistorico ? -200 : -1)).all();
   const feitas = new Set(doses.map(d => d.med + '|' + d.data + '|' + d.hora));
   const avisos = planejar({ meds, feito: (m, d, h) => feitas.has(m + '|' + d + '|' + h), hoje, agora, comHistorico });
+  const enviados = [];
   for (const a of avisos) {
     const r = await env.DB.prepare('INSERT OR IGNORE INTO avisos (chave) VALUES (?)').bind(a.chave).run();
     if (!r.meta.changes) continue; // já foi
+    enviados.push(a.chave);
     const res = await avisar(env, origem, a.para, a);
     // os lembretes dela pararam de chegar: avisa o parceiro uma vez por dia
     if (a.para === 'princesa' && res.mortas && res.total === res.mortas) {
@@ -84,6 +86,7 @@ async function relogio(env, quando, origem) {
     }
   }
   if (agora === '03:00') await env.DB.prepare("DELETE FROM avisos WHERE em < datetime('now', '-5 days')").run();
+  return { hoje, agora, planejados: avisos.map(a => a.chave), enviados };
 }
 const ajustaEstoque = (env, id, delta) => env.DB.prepare(
   "UPDATE meds SET dados = json_set(dados, '$.estoque', max(0, json_extract(dados, '$.estoque') + ?)) WHERE id = ? AND json_extract(dados, '$.estoque') IS NOT NULL"
@@ -181,6 +184,12 @@ async function api(req, env, url, eu) {
   if (rota === 'POST /api/push/teste') {
     const r = await avisar(env, url.origin, eu.papel, { titulo: 'Teste da Mirna', corpo: eu.papel === 'princesa' ? 'Miau! Se você me viu, tá tudo certo, Lua.' : 'Miau! Se você me viu, os avisos da Lua vão chegar aqui.', tag: 'teste' });
     return json(r);
+  }
+
+  if (rota === 'POST /api/diagnostico') { // só o parceiro: roda o relógio agora e mostra o que ele decidiu
+    if (princesa) return erro('só o parceiro', 403);
+    try { return json({ ok: true, ...(await relogio(env, new Date(), url.origin)), inscricoes: await contaInscricoes(env) }); }
+    catch (e) { return json({ ok: false, erro: String(e && e.stack || e) }); }
   }
 
   if (rota === 'POST /api/link') {
