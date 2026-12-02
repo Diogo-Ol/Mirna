@@ -171,7 +171,26 @@ label.f{display:block;margin-top:14px;font-weight:800;font-size:14px;color:var(-
 .tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
 .tchip{background:#fff;border-radius:999px;padding:4px 4px 4px 14px;font-weight:800;display:flex;align-items:center;gap:6px;animation:pop .35s var(--spring)}
 .tchip .round{width:32px;height:32px}
-.tchips input{height:40px;border-radius:999px;border:2px dashed var(--peri);padding:0 12px;font:15px Nunito;background:transparent;color:var(--ink)}
+.tchip .tt{background:none;border:0;font:800 16px Nunito;color:var(--ink);padding:6px 2px;min-height:36px}
+.addh{border:2px dashed var(--peri);background:transparent;color:var(--pri);border-radius:999px;min-height:44px;padding:0 16px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.rep{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--mut);font-weight:700}
+.rep .chip{min-height:34px;padding:6px 12px;font-size:12.5px}
+.hora-big{display:block;width:100%;margin:14px 0 4px;height:76px;border-radius:20px;border:2px solid #E3D2FA;background:#fff;text-align:center;font:700 40px Fredoka,Nunito;color:var(--ink)}
+.hora-big:focus{border-color:var(--peri);outline:0}
+/* abertura: a Mirna acorda */
+#splash{position:absolute;inset:0;z-index:65;background:var(--bg);display:grid;place-items:center;text-align:center;transition:opacity .5s,transform .5s var(--ease)}
+#splash.off{opacity:0;transform:scale(1.05);pointer-events:none}
+#splash p{font:600 20px Fredoka,Nunito;color:var(--ink2);margin:10px 0 0;transition:opacity .3s}
+.sp{position:relative;width:190px;height:160px;margin:0 auto}
+.sp>svg{position:absolute;left:0;right:0;bottom:0;margin:auto;transition:opacity .35s,transform .6s var(--spring)}
+.sp .dorm{width:190px;height:122px;transform-origin:50% 100%;animation:breath 2.6s ease-in-out infinite}
+.sp .sent{width:110px;height:150px;opacity:0;transform:scale(.6) translateY(16px);transform-origin:50% 100%}
+#splash.acordou .dorm{opacity:0;transform:scale(.9)}
+#splash.acordou .sent{opacity:1;transform:none;animation:stretch .9s .35s ease-in-out}
+.zz{position:absolute;right:42px;top:6px;font:600 22px Fredoka;color:var(--peri);opacity:0;animation:zz 1.8s ease-out infinite}
+.zz:nth-child(2){animation-delay:.6s;right:30px;font-size:17px}.zz:nth-child(3){animation-delay:1.2s;right:20px;font-size:13px}
+#splash.acordou .zz{display:none}
+@keyframes zz{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-26px)}}
 .wk{display:flex;gap:6px;margin-top:6px}
 .wk button{flex:1;aspect-ratio:1;border:0;border-radius:50%;background:#fff;font-weight:800;color:var(--mut);transition:background .25s,color .25s,transform .2s var(--spring)}
 .wk button.on{background:var(--pri);color:#fff;transform:scale(1.06)}
@@ -445,6 +464,7 @@ label.f{display:block;margin-top:14px;font-weight:800;font-size:14px;color:var(-
   <div id="cel" data-act="cel-close"></div>
   <button id="notif" aria-live="polite"><svg><use href="#L1"/></svg><div style="flex:1"><small>agora</small><b>Mirna</b><p></p></div></button>
   <div id="onb" class="off"></div>
+  <div id="splash" role="status"><div><div class="sp"><span class="zz">z</span><span class="zz">z</span><span class="zz">z</span><svg class="dorm" viewBox="0 0 140 90" aria-hidden="true"><use href="#m-curl"/></svg><svg class="sent" viewBox="0 0 100 130" aria-hidden="true"><use href="#m-sit" y="10" width="100" height="120"/></svg></div><p>Acordando a Mirna…</p></div></div>
   <div id="fx"></div>
 </div>
 
@@ -680,7 +700,7 @@ function detalhe(id){const m=med(id);compra=m.freq==='ciclo'?m.ciclo[0]:10;const
 
 let F;
 function form(id){const m=id?med(id):null;F={nome:'',un:'comprimido',dose:1,estoque:'',uso:'agendado',horarios:['08:00'],freq:'diario',dias:[1,2,3,4,5],ciclo:[21,7],ciclo_inicio:HOJE,intervalo:6,validade:'',obs:'',inicio:HOJE,fim:'',...(m?JSON.parse(JSON.stringify(m)):{})};
- F.estoque=F.estoque??'';F.validade=F.validade||'';F.fim=F.fim||'';F.inicio=F.inicio||HOJE;F.horarios=F.horarios||['08:00'];F.dias=F.dias||[1,2,3,4,5];F.ciclo=F.ciclo||[21,7];F.ciclo_inicio=F.ciclo_inicio||HOJE;F.intervalo=F.intervalo||6;F.dose=F.dose||1;
+ F.estoque=F.estoque??'';F.duracao=F.fim?'data':'continuo';F.validade=F.validade||'';F.fim=F.fim||'';F.inicio=F.inicio||HOJE;F.horarios=F.horarios||['08:00'];F.dias=F.dias||[1,2,3,4,5];F.ciclo=F.ciclo||[21,7];F.ciclo_inicio=F.ciclo_inicio||HOJE;F.intervalo=F.intervalo||6;F.dose=F.dose||1;
  abrir(formHtml(m))}
 function formHtml(m){const seg=(k,opts)=>`<div class="seg" role="group">${opts.map(([v,t])=>`<button type="button" class="${F[k]===v?'on':''}" data-act="seg" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>`;
  return `<div class="ph"><button class="round" data-act="back" aria-label="Cancelar">${ic('i-fechar')}</button><h2>${m?'Editar':'Novo remédio'}</h2></div>
@@ -690,15 +710,23 @@ function formHtml(m){const seg=(k,opts)=>`<div class="seg" role="group">${opts.m
  <span class="lbl">Como ela usa</span>${seg('uso',[['estoque','Só estoque'],['precisar','Se precisar'],['agendado','Agendado']])}
  <div class="coll ${F.uso!=='estoque'?'open':''}"><div><div class="two"><label class="f">Dose<input id="fd" type="number" inputmode="numeric" min="1" value="${F.dose}"></label><div class="coll ${F.uso==='precisar'?'open':''}"><div><label class="f">Intervalo (h)<input id="fi" type="number" inputmode="numeric" min="1" value="${F.intervalo}"></label></div></div></div></div></div>
  <div class="coll ${F.uso==='agendado'?'open':''}"><div>
-  <span class="lbl">Horários</span><div class="tchips">${F.horarios.map((h,k)=>`<span class="tchip">${h}<button class="round" data-act="hdel" data-k="${k}" aria-label="Remover ${h}">${ic('i-fechar')}</button></span>`).join('')}<input type="time" id="fh" aria-label="Novo horário"><button class="round" data-act="hadd" aria-label="Adicionar horário">${ic('i-mais')}</button></div>
+  <span class="lbl">Horários</span><div class="tchips">${F.horarios.map((h,k)=>`<span class="tchip"><button class="tt" data-act="hedit" data-k="${k}" aria-label="Mudar horário ${h}">${h}</button><button class="round" data-act="hdel" data-k="${k}" aria-label="Remover ${h}">${ic('i-fechar')}</button></span>`).join('')}<button class="addh" id="hbtn" data-act="hnovo">${ic('i-mais')}Adicionar horário</button></div>
+  <div class="rep"><span>Várias vezes ao dia:</span>${[12,8,6].map(n=>`<button class="chip" data-act="hrep" data-v="${n}">de ${n} em ${n} h</button>`).join('')}</div>
   <span class="lbl">Frequência</span>${seg('freq',[['diario','Todo dia'],['semana','Dias da semana'],['ciclo','Ciclo']])}
   <div class="coll ${F.freq==='semana'?'open':''}"><div><div class="wk">${['D','S','T','Q','Q','S','S'].map((w,k)=>`<button type="button" class="${F.dias.includes(k)?'on':''}" data-act="wd" data-k="${k}" aria-pressed="${F.dias.includes(k)}" aria-label="${SEMX[k]}">${w}</button>`).join('')}</div></div></div>
   <div class="coll ${F.freq==='ciclo'?'open':''}"><div><div class="two"><label class="f">Dias tomando<input id="fc1" type="number" inputmode="numeric" value="${F.ciclo[0]}"></label><label class="f">Dias de pausa<input id="fc2" type="number" inputmode="numeric" value="${F.ciclo[1]}"></label></div><label class="f">1º dia da cartela atual<input id="fc0" type="date" value="${esc(F.ciclo_inicio)}"></label></div></div>
-  <div class="two"><label class="f">Começa em<input type="date" id="fi0" value="${esc(F.inicio)}"></label><label class="f">Termina em<input type="date" id="ff" value="${esc(F.fim)}"></label></div>
+  <label class="f">Começa em<input type="date" id="fi0" value="${esc(F.inicio)}"></label>
+  <span class="lbl">Até quando?</span>${seg('duracao',[['continuo','Uso contínuo'],['data','Até uma data']])}
+  <div class="coll ${F.duracao==='data'?'open':''}"><div><label class="f">Último dia<input type="date" id="ff" value="${esc(F.fim)}" min="${esc(F.inicio)}"></label></div></div>
  </div></div>
  <label class="f">Observação<input id="fo" value="${esc(F.obs)}" placeholder="Ex.: tomar com comida" maxlength="120"></label>
  <button class="btn pri wide" data-act="salvar">${ic('i-tomei')}Salvar</button>`}
-function lerForm(){const v=id=>$('#'+id)?.value??'';F.nome=v('fn').trim();F.estoque=v('fe');F.validade=v('fv');F.obs=v('fo').trim();F.intervalo=+v('fi')||6;F.dose=+v('fd')||1;F.ciclo=[+v('fc1')||21,+v('fc2')||0];F.ciclo_inicio=v('fc0')||HOJE;F.inicio=v('fi0')||HOJE;F.fim=v('ff')}
+function refazForm(){const p=$('#page'),st=p.scrollTop;p.innerHTML=formHtml(F.id?med(F.id):null);p.scrollTop=st}
+function horaHtml(k){const atual=k===''?'':F.horarios[+k];return `<svg class="sm" aria-hidden="true"><use href="#m-wink"/></svg><h2>${k===''?(parc()?'Que horas ela toma?':'Que horas, princesa?'):'Mudar horário'}</h2>
+ <input class="hora-big" type="time" id="hh" value="${atual}" aria-label="Horário">
+ <div class="chips" style="justify-content:center">${['07:00','08:00','12:00','18:00','20:00','22:00'].map(h=>`<button class="chip${h===atual?' on':''}" data-act="hpre" data-v="${h}">${h}</button>`).join('')}</div>
+ <button class="btn pri wide" data-act="hok" data-k="${k}">${ic('i-tomei')}${k===''?'Adicionar':'Salvar horário'}</button><button class="btn white wide" data-act="close">Cancelar</button>`}
+function lerForm(){const v=id=>$('#'+id)?.value??'';F.nome=v('fn').trim();F.estoque=v('fe');F.validade=v('fv');F.obs=v('fo').trim();F.intervalo=+v('fi')||6;F.dose=+v('fd')||1;F.ciclo=[+v('fc1')||21,+v('fc2')||0];F.ciclo_inicio=v('fc0')||HOJE;F.inicio=v('fi0')||HOJE;F.fim=F.duracao==='data'?v('ff'):''}
 
 /* ---------- boas-vindas ---------- */
 let OB=0;const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),INST=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -750,12 +778,17 @@ const A={
  arq:e=>{const m=med(+e.dataset.id);m.arq=m.arq?0:1;calcDoses();fechar();toast(m.arq?`${m.nome} arquivado`:`${m.nome} de volta`);chamar('POST','/api/med/arquivar',{id:m.id,arq:m.arq}).catch(falhou)},
  edit:e=>form(+e.dataset.id),
  novo:()=>form(0),
- seg:e=>{lerForm();F[e.dataset.k]=e.dataset.v;const p=$('#page'),st=p.scrollTop;p.innerHTML=formHtml(F.id?med(F.id):null);p.scrollTop=st},
+ seg:e=>{lerForm();F[e.dataset.k]=e.dataset.v;if(e.dataset.k==='duracao'&&e.dataset.v==='data'&&!F.fim)F.fim=somaDias(F.inicio||HOJE,6);refazForm()},
  wd:e=>{const k=+e.dataset.k;F.dias=F.dias.includes(k)?F.dias.filter(x=>x!==k):[...F.dias,k];e.classList.toggle('on');e.setAttribute('aria-pressed',F.dias.includes(k))},
- hadd:()=>{const v=$('#fh').value;if(!v){$('#fh').classList.add('shake');setTimeout(()=>$('#fh')?.classList.remove('shake'),400);return}lerForm();if(!F.horarios.includes(v))F.horarios=[...F.horarios,v].sort();A.seg({dataset:{k:'uso',v:F.uso}})},
- hdel:e=>{lerForm();F.horarios=F.horarios.filter((_,k)=>k!==+e.dataset.k);A.seg({dataset:{k:'uso',v:F.uso}})},
+ hnovo:()=>sheet(horaHtml('')),
+ hedit:e=>sheet(horaHtml(e.dataset.k)),
+ hpre:e=>{$('#hh').value=e.dataset.v;document.querySelectorAll('#sheet .chip').forEach(c=>c.classList.toggle('on',c===e))},
+ hok:e=>{const v=$('#hh').value,k=e.dataset.k;if(!v){const n=$('#hh');n.classList.add('shake');setTimeout(()=>n.classList.remove('shake'),400);return}
+  lerForm();const h=F.horarios.slice();if(k==='')h.push(v);else h[+k]=v;F.horarios=[...new Set(h)].sort();closeSheet();refazForm()},
+ hrep:e=>{lerForm();const n=+e.dataset.v,b=minutos(F.horarios[0]||'08:00');F.horarios=[...Array(24/n)].map((_,i)=>{const t=(b+i*n*60)%1440;return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}).sort();refazForm();toast(`${24/n} horários, de ${n} em ${n} h`,null,'m-wink')},
+ hdel:e=>{lerForm();F.horarios=F.horarios.filter((_,k)=>k!==+e.dataset.k);refazForm()},
  salvar:async e=>{lerForm();const tremer=id=>{const n=$('#'+id);if(!n)return;n.classList.add('shake');n.focus();setTimeout(()=>n.classList.remove('shake'),400)};
-  if(!F.nome)return tremer('fn');if(F.uso==='agendado'&&!F.horarios.length)return tremer('fh');
+  if(!F.nome)return tremer('fn');if(F.uso==='agendado'&&!F.horarios.length)return tremer('hbtn');if(F.uso==='agendado'&&F.duracao==='data'&&(!F.fim||F.fim<F.inicio))return tremer('ff');
   e.disabled=true;try{const m=await chamar('POST','/api/med',{...F,id:F.id||undefined});const k=S.meds.findIndex(x=>x.id===m.id);if(k<0)S.meds.push(m);else S.meds[k]=m;calcDoses();burst(e);fechar();toast(`${m.nome} salvo!`)}
   catch(err){e.disabled=false;toast(err.message,null,'m-worried')}},
  trans:e=>{S.transMirna=e.dataset.v==='1';loc.set('mirna-trans',S.transMirna);render(false)},
@@ -777,8 +810,10 @@ setInterval(()=>$('#clock').textContent=agora(),15000);$('#clock').textContent=a
 let ultimoEstado='';setInterval(()=>{if(!S.eu)return;const dia=HOJE;calcDoses();const e=dia+JSON.stringify(S.cobrar&&[S.cobrar.i,S.cobrar.modo]);if(e!==ultimoEstado){ultimoEstado=e;if(S.tab==='hoje'&&!trans&&!moving&&!$('#page').classList.contains('on'))render(false),irPoleiro()}},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.eu&&!$('#page').classList.contains('on'))carregar().then(()=>{render(false);irPoleiro()}).catch(()=>{})});
 window.__estado=()=>({trans,moving,hidden,tab:S.tab});
-$('#view').innerHTML='<div class="empty" style="padding-top:120px"><svg viewBox="0 0 140 90" aria-hidden="true"><use href="#m-curl"/></svg><p>Acordando a Mirna…</p></div>';
-carregar().then(()=>{ultimoEstado=HOJE+JSON.stringify(S.cobrar&&[S.cobrar.i,S.cobrar.modo]);render();if(loc.get('mirna-onb',0))entrar();else onb()}).catch(()=>{});
+const espera=ms=>new Promise(r=>setTimeout(r,ms)),sp=$('#splash');
+Promise.all([carregar(),espera(RM?150:1100)]).then(async()=>{ultimoEstado=HOJE+JSON.stringify(S.cobrar&&[S.cobrar.i,S.cobrar.modo]);
+ sp.classList.add('acordou');sp.querySelector('p').textContent=parc()?'Oi! Bora cuidar dela':saudacao()+', princesa!';await espera(RM?100:1300);
+ render();sp.classList.add('off');await espera(300);if(loc.get('mirna-onb',0))entrar();else onb()}).catch(()=>sp.classList.add('off'));
 }
 </script>
 </body>
