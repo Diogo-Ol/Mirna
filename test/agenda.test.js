@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { diaPlacebo, emPausa, diaCiclo, tomaNoDia, agendaDoDia, diasDeEstoque, somaDias, diaSemana, hojeSP, horaSP } from '../public/agenda.js';
+import { historico, diaPlacebo, emPausa, diaCiclo, tomaNoDia, agendaDoDia, diasDeEstoque, somaDias, diaSemana, hojeSP, horaSP } from '../public/agenda.js';
 
 const pilula = { id: 1, uso: 'agendado', freq: 'ciclo', ciclo: [21, 7], ciclo_inicio: '2026-11-19', horarios: ['08:00'], dose: 1, estoque: 4 };
 
@@ -48,6 +48,18 @@ test('Ammy: 24 ativos + 4 sem hormônio, toma todo dia e emenda a cartela', () =
   assert.equal(diaCiclo(ammy, '2026-12-29'), 1);        // cartela nova no dia seguinte ao 28º
   assert.equal(diasDeEstoque(ammy, '2026-12-01'), 30);  // consome todo dia
   assert.equal(tomaNoDia({ ...ammy, placebo: 0 }, '2026-12-25'), false); // sem placebo = pausa de verdade
+});
+
+test('histórico: semanas, lua, pular de propósito não quebra, esquecer zera', () => {
+  const m = [{ id: 1, uso: 'agendado', freq: 'diario', horarios: ['08:00'], dose: 1, inicio: '2026-11-01' }];
+  const feitos = new Set(); for (let k = 0; k < 30; k++) feitos.add(somaDias('2026-11-01', k));
+  let h = historico(m, (_, d) => feitos.has(d), '2026-11-30');
+  assert.deepEqual([h.st, h.sem.length, h.mes], [30, 4, ['2026-11-30']]);
+  h = historico(m, (_, d) => feitos.has(d), '2026-12-01');                 // hoje pendente: mantém 30
+  assert.equal(h.st, 30);
+  feitos.delete('2026-11-10');                                             // esqueceu dia 10
+  h = historico(m, (_, d) => feitos.has(d), '2026-11-30');
+  assert.deepEqual([h.st, h.sem], [20, ['2026-11-07', '2026-11-17', '2026-11-24']]);
 });
 
 test('datas e fuso de São Paulo', () => {

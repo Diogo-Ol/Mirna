@@ -1,5 +1,7 @@
 import { hojeSP, horaSP, somaDias } from '../public/agenda.js';
 import ESTATICOS from './estaticos.js';
+import { mensagem, enviar } from './push.js';
+import { planejar } from './avisos.js';
 
 const UNS = ['comprimido', 'cápsula', 'gotas', 'ml', 'sachê'];
 const ACESSORIOS = ['', 'laco', 'flor', 'oculos', 'cachecol', 'coroa', 'capa', 'lua'];
@@ -45,8 +47,43 @@ function validarMed(d) {
 }
 
 async function medsDe(env) {
-  const { results } = await env.DB.prepare('SELECT id, dados FROM meds ORDER BY id').all();
-  return results.map(r => ({ id: r.id, ...JSON.parse(r.dados) }));
+  const { results } = await env.DB.prepare('SELECT id, dados, criado FROM meds ORDER BY id').all();
+  return results.map(r => ({ id: r.id, ...JSON.parse(r.dados), criadoUTC: r.criado }));
+}
+const contaInscricoes = async env => Object.fromEntries((await env.DB.prepare('SELECT papel, count(*) AS n FROM inscricoes GROUP BY papel').all()).results.map(r => [r.papel, r.n]));
+
+// manda um aviso pra todos os aparelhos de um papel; limpa inscrições mortas
+async function avisar(env, origem, para, aviso) {
+  const { results } = await env.DB.prepare('SELECT * FROM inscricoes WHERE papel = ?').bind(para).all();
+  let ok = 0, mortas = 0;
+  for (const i of results) {
+    let st = 0;
+    try { st = await enviar(i, mensagem(origem, aviso), env, origem); } catch { st = 0; }
+    if (st >= 200 && st < 300) { ok++; await env.DB.prepare("UPDATE inscricoes SET ok_em = datetime('now'), falhas = 0 WHERE endpoint = ?").bind(i.endpoint).run(); }
+    else if (st === 404 || st === 410) { mortas++; await env.DB.prepare('DELETE FROM inscricoes WHERE endpoint = ?').bind(i.endpoint).run(); }
+    else await env.DB.prepare('UPDATE inscricoes SET falhas = falhas + 1 WHERE endpoint = ?').bind(i.endpoint).run();
+  }
+  return { ok, falhas: results.length - ok, mortas, total: results.length };
+}
+
+async function relogio(env, quando, origem) {
+  const hoje = hojeSP(quando), agora = horaSP(quando);
+  const meds = (await medsDe(env)).map(m => { const c = new Date(m.criadoUTC.replace(' ', 'T') + 'Z'); return { ...m, criado: { data: hojeSP(c), hora: horaSP(c) } }; });
+  const comHistorico = +agora.slice(3) % 10 === 0; // marcos: confere de 10 em 10 min (histórico é mais pesado)
+  const { results: doses } = await env.DB.prepare('SELECT med, data, hora FROM doses WHERE data >= ?').bind(somaDias(hoje, comHistorico ? -200 : -1)).all();
+  const feitas = new Set(doses.map(d => d.med + '|' + d.data + '|' + d.hora));
+  const avisos = planejar({ meds, feito: (m, d, h) => feitas.has(m + '|' + d + '|' + h), hoje, agora, comHistorico });
+  for (const a of avisos) {
+    const r = await env.DB.prepare('INSERT OR IGNORE INTO avisos (chave) VALUES (?)').bind(a.chave).run();
+    if (!r.meta.changes) continue; // já foi
+    const res = await avisar(env, origem, a.para, a);
+    // os lembretes dela pararam de chegar: avisa o parceiro uma vez por dia
+    if (a.para === 'princesa' && res.mortas && res.total === res.mortas) {
+      const s = await env.DB.prepare('INSERT OR IGNORE INTO avisos (chave) VALUES (?)').bind('s|' + hoje).run();
+      if (s.meta.changes) await avisar(env, origem, 'parceiro', { titulo: 'Lembretes da Lua desligados', corpo: 'As notificações pararam de chegar no celular dela. Pede pra ela abrir a Mirna e reativar em Ajustes.', tag: 'saude' });
+    }
+  }
+  if (agora === '03:00') await env.DB.prepare("DELETE FROM avisos WHERE em < datetime('now', '-5 days')").run();
 }
 const ajustaEstoque = (env, id, delta) => env.DB.prepare(
   "UPDATE meds SET dados = json_set(dados, '$.estoque', max(0, json_extract(dados, '$.estoque') + ?)) WHERE id = ? AND json_extract(dados, '$.estoque') IS NOT NULL"
@@ -61,7 +98,7 @@ async function api(req, env, url, eu) {
     const hoje = hojeSP();
     const { results: doses } = await env.DB.prepare('SELECT med, data, hora, st, em, motivo FROM doses WHERE data >= ? ORDER BY data, hora').bind(somaDias(hoje, -200)).all();
     const { results: aj } = await env.DB.prepare('SELECT chave, valor FROM ajustes').all();
-    return json({ eu: eu.papel, hoje, agora: horaSP(), meds: await medsDe(env), doses, ajustes: Object.fromEntries(aj.map(a => [a.chave, a.valor])) });
+    return json({ eu: eu.papel, hoje, agora: horaSP(), meds: (await medsDe(env)).map(({ criadoUTC, ...m }) => m), doses, ajustes: Object.fromEntries(aj.map(a => [a.chave, a.valor])), vapid: env.VAPID_PUBLIC, push: await contaInscricoes(env) });
   }
 
   if (rota === 'POST /api/dose' || rota === 'DELETE /api/dose') {
@@ -128,6 +165,24 @@ async function api(req, env, url, eu) {
     return json({ ok: true });
   }
 
+  if (rota === 'POST /api/push/inscrever') {
+    const ep = String(corpo.endpoint || ''), k = corpo.keys || {};
+    if (!/^https:\/\/[^\s]{10,800}$/.test(ep) || !/^[A-Za-z0-9_-]{80,100}$/.test(k.p256dh || '') || !/^[A-Za-z0-9_-]{16,30}$/.test(k.auth || '')) return erro('inscrição inválida');
+    await env.DB.prepare("INSERT INTO inscricoes (endpoint, papel, p256dh, auth) VALUES (?, ?, ?, ?) ON CONFLICT (endpoint) DO UPDATE SET papel = excluded.papel, p256dh = excluded.p256dh, auth = excluded.auth, falhas = 0")
+      .bind(ep, eu.papel, k.p256dh, k.auth).run();
+    return json({ ok: true, push: await contaInscricoes(env) });
+  }
+
+  if (rota === 'POST /api/push/sair') {
+    await env.DB.prepare('DELETE FROM inscricoes WHERE endpoint = ? AND papel = ?').bind(String(corpo.endpoint || ''), eu.papel).run();
+    return json({ ok: true });
+  }
+
+  if (rota === 'POST /api/push/teste') {
+    const r = await avisar(env, url.origin, eu.papel, { titulo: 'Teste da Mirna', corpo: eu.papel === 'princesa' ? 'Miau! Se você me viu, tá tudo certo, Lua.' : 'Miau! Se você me viu, os avisos da Lua vão chegar aqui.', tag: 'teste' });
+    return json(r);
+  }
+
   if (rota === 'POST /api/link') {
     if (princesa) return erro('só o parceiro gera links', 403);
     const para = corpo.para === 'parceiro' ? 'parceiro' : 'princesa', tok = novoToken();
@@ -151,6 +206,9 @@ const SEG = {
 const comSeg = (res, extra = {}) => { const r = new Response(res.body, res); for (const [k, v] of Object.entries({ ...SEG, ...extra })) r.headers.set(k, v); return r; };
 
 export default {
+  async scheduled(evento, env, ctx) {
+    ctx.waitUntil(relogio(env, new Date(evento.scheduledTime), env.ORIGEM));
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     const k = url.searchParams.get('k');

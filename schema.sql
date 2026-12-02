@@ -26,3 +26,18 @@ CREATE TABLE IF NOT EXISTS ajustes (
   chave TEXT PRIMARY KEY,
   valor TEXT NOT NULL
 );
+-- aparelhos que recebem notificação
+CREATE TABLE IF NOT EXISTS inscricoes (
+  endpoint TEXT PRIMARY KEY,
+  papel TEXT NOT NULL CHECK (papel IN ('princesa','parceiro')),
+  p256dh TEXT NOT NULL,
+  auth TEXT NOT NULL,
+  criado TEXT NOT NULL DEFAULT (datetime('now')),
+  ok_em TEXT,
+  falhas INTEGER NOT NULL DEFAULT 0
+);
+-- avisos já enviados (cada aviso sai uma vez só)
+CREATE TABLE IF NOT EXISTS avisos (
+  chave TEXT PRIMARY KEY,
+  em TEXT NOT NULL DEFAULT (datetime('now'))
+);

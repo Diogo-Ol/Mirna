@@ -7,5 +7,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "d1_databases": [{ "binding": "DB", "database_name": "mirna", "database_id": "ca703b8f-d365-4cb9-be4c-12d3180065c3" }],
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": { "ORIGEM": "https://mirna.margarida-mirna.workers.dev", "VAPID_PUBLIC": "BAFARA4J9crQP_FcZkXX-1AvQ195GiHHGje9y9XKKQbnskT1dNprLkljXkmle3egkeB6qet-ptko_fSGIoqj0i8" },
   "observability": { "enabled": true }
 }

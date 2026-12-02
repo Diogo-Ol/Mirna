@@ -207,6 +207,7 @@ label.f{display:block;margin-top:14px;font-weight:800;font-size:14px;color:var(-
 .set h3{font-size:17px;margin-bottom:4px}
 .set p{margin:4px 0 0;font-size:14px;color:var(--mut)}
 .dot{width:10px;height:10px;border-radius:50%;background:#43B05C;display:inline-block;margin-right:6px;position:relative}
+.dot.off{background:#E59A9A}.dot.off::after{display:none}
 .dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:#43B05C;animation:pulse 1.8s infinite}
 @keyframes pulse{to{transform:scale(2.6);opacity:0}}
 .list button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px dashed #E3D2FA;padding:13px 0;text-align:left;font-weight:700;font-size:15px}
@@ -522,7 +523,7 @@ label.f{display:block;margin-top:14px;font-weight:800;font-size:14px;color:var(-
 </div>
 
 <script type="module">
-import {hojeSP,horaSP,difDias,somaDias,diaSemana,emPausa,diaPlacebo,diaCiclo,tomaNoDia,agendaDoDia,diasDeEstoque,estoqueBaixo} from '/agenda.js';
+import {hojeSP,horaSP,difDias,somaDias,diaSemana,emPausa,diaPlacebo,diaCiclo,tomaNoDia,agendaDoDia,diasDeEstoque,estoqueBaixo,historico as hist} from '/agenda.js';
 {
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -555,7 +556,7 @@ const ativos=()=>S.meds.filter(m=>!m.arq);
 async function chamar(metodo,url,corpo){const r=await fetch(url,{method:metodo,headers:{'content-type':'application/json'},body:corpo?JSON.stringify(corpo):undefined});
  const j=await r.json().catch(()=>({}));if(r.status===401){S.eu=null;semAcesso();throw new Error('Sem acesso')}if(!r.ok)throw new Error(j.erro||'Não consegui salvar');return j}
 function falhou(e){toast(e.message+'. Tenta de novo?',null,'m-worried');carregar().then(()=>render(false))}
-async function carregar(){const j=await chamar('GET','/api/estado');S.ajustes=j.ajustes||{};S.eu=j.eu;S.meds=j.meds;S.reg=new Map(j.doses.map(d=>[chave(d.med,d.data,d.hora),d]));calcDoses()}
+async function carregar(){const j=await chamar('GET','/api/estado');S.ajustes=j.ajustes||{};S.vapid=j.vapid;S.push=j.push||{};S.eu=j.eu;S.meds=j.meds;S.reg=new Map(j.doses.map(d=>[chave(d.med,d.data,d.hora),d]));calcDoses()}
 function inicioHist(){const ds=S.meds.filter(m=>m.uso==='agendado').map(m=>m.inicio||HOJE).sort();return ds[0]||HOJE}
 function esqueceu(ds,h){return ds<HOJE||(ds===HOJE&&minutos(h)+60<=minutos(agora()))}
 function sequencia(){let n=0;const ini=inicioHist(),lim=somaDias(HOJE,-200); // shortcut: histórico de até 200 dias e agenda atual aplicada ao passado
@@ -578,8 +579,7 @@ const closeSheet=()=>$('#sheet').classList.remove('on');
 function react(mood='m-happy'){setSit(mood);cat.classList.remove('hop');void cat.offsetWidth;cat.classList.add('hop');clearTimeout(cat._t);cat._t=setTimeout(()=>setSit(humorS()),1900)}
 const ACESS=[['laco','Laço rosa','sem',1],['flor','Margarida na orelha','sem',2],['oculos','Óculos de coração','sem',3],['cachecol','Cachecol lilás','sem',4],['coroa','Coroa de princesa','mes',1],['capa','Capa de rainha','mes',2],['lua','Tiara de lua','mes',3]];
 // percorre o histórico: cada 7 dias seguidos = selo da semana, cada 30 = selo da lua. Pular de propósito não quebra.
-function historico(){let st=0;const sem=[],mes=[];for(let d=inicioHist();d<=HOJE;d=somaDias(d,1)){const ag=agendaDoDia(S.meds,d);if(!ag.length)continue;
-  const ok=ag.every(x=>reg(x.med,d,x.hora));if(d===HOJE&&!ok)break;if(!ok){st=0;continue}st++;if(st%7===0)sem.push(d);if(st%30===0)mes.push(d)}return{st,sem,mes}}
+const historico=()=>hist(S.meds,(m,d,h)=>!!reg(m,d,h),HOJE);
 const liberado=(a,h)=>(a[2]==='sem'?h.sem.length:h.mes.length)>=a[3];
 const gatoCom=(a,w=100)=>`<svg viewBox="0 0 100 120" aria-hidden="true">${a==='capa'?'<use href="#a-capa"/>':''}<use href="#m-sit"/>${a&&a!=='capa'?`<use href="#a-${a}"/>`:''}</svg>`;
 function vestir(){const a=S.ajustes?.acessorio||'';cat.querySelector('.acc use').setAttribute('href',a&&a!=='capa'?'#a-'+a:'');cat.querySelector('.accb use').setAttribute('href',a==='capa'?'#a-capa':'');cat.classList.toggle('vestida',a==='coroa')}
@@ -673,6 +673,9 @@ function jardim(n,novo,borb=0){let f='';const ini=Math.max(0,n-36),vis=n-ini;for
 const atrasoTxt=n=>n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'');
 const saudacao=()=>{const h=+agora().slice(0,2);return h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'};
 const dataLonga=d=>`${SEMX[diaSemana(d)]}, ${+d.slice(8)} de ${MESES[+d.slice(5,7)-1]}`;
+function bannerPush(){const e=estadoPush();
+ if(parc())return (S.push?.princesa||0)?'':`<div class="ban low">${ic('i-sino')}<span>Os lembretes da Lua estão <b>desligados</b> no celular dela.</span></div>`;
+ return e==='ligado'||e==='sem'?'':`<div class="ban low">${ic('i-sino')}<span>${e==='instalar'?'Me coloca na tela de início pra eu te lembrar dos remédios.':e==='negado'?'As notificações estão bloqueadas. Assim eu não consigo te lembrar.':'Ative as notificações pra eu te lembrar na hora certa.'}</span>${e==='desligado'?`<button class="btn pri" style="min-height:36px;padding:6px 12px" data-act="ativar">Ativar</button>`:''}</div>`}
 function telaHoje(){
  const H=historico(),ult=[...H.sem,...H.mes].sort().pop(),aviso=parc()&&ult&&ult>=somaDias(HOJE,-1)?`<div class="ban part" style="border-style:solid;border-color:#F6C945;background:#FFFBEA">${ic('i-sequencia')}<span>A Lua completou <b>${H.st} dias seguidos</b> sem esquecer! Manda um carinho pra ela.</span></div>`:'';
  const done=S.doses.filter(d=>d.st!=='pend').length,tot=S.doses.length,all=done===tot,C=2*Math.PI*27,flores=S.streak+(all&&tot?1:0);
@@ -693,7 +696,7 @@ function telaHoje(){
  ${parc()?`<div class="ban part">${ic('i-olho')}<span>Você está vendo como <b>parceiro</b>. Só a Lua marca as doses.</span></div>`:''}
  <div class="hero" data-perch><div class="hrow"><div class="ring"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="27" stroke="rgba(255,255,255,.45)"/><circle class="fg" id="ringfg" cx="33" cy="33" r="27" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${tot?C*(1-done/tot):C}"/></svg><b>${tot?done+'/'+tot:'—'}</b></div>
  <div><div class="big">${!tot?'Dia livre':all?'Tudo certo hoje!':done+' de '+tot+' doses'}</div><button class="link" data-act="conquistas" style="color:inherit;text-decoration:none;font-size:13px;display:flex;align-items:center;gap:5px;margin-top:3px;padding:0">${ic('i-hoje')}${flores} ${flores===1?'dia':'dias'} sem esquecer ${ic('i-avanca')}</button></div></div>${jardim(flores,all&&tot&&S.novaFlor,Math.min(3,H.mes.length))}</div>
- ${aviso}${bans}<div class="sec">Hoje</div>${doses}${vazio}${prn?`<div class="sec">Se precisar</div>${prn}`:''}`}
+ ${aviso}${bannerPush()}${bans}<div class="sec">Hoje</div>${doses}${vazio}${prn?`<div class="sec">Se precisar</div>${prn}`:''}`}
 
 function statusDia(ds){const fut=ds>HOJE;
  const rows=agendaDoDia(S.meds,ds).map(x=>{const m=med(x.med),r=reg(x.med,ds,x.hora);let st=r?r.st:esqueceu(ds,x.hora)?'miss':'f';if(fut)st='f';
@@ -738,9 +741,16 @@ function telaEstoque(){
  <div class="chips">${[['todos','Todos'],['uso','Em uso'],['arq','Arquivados']].map(([v,t])=>`<button class="chip ${S.filtro===v?'on':''}" data-act="filtro" data-v="${v}">${t}</button>`).join('')}</div>
  <div id="lista">${cards||`<div class="empty"><svg viewBox="0 0 140 90" aria-hidden="true"><use href="#m-curl"/></svg><p>${S.filtro==='arq'?'Nenhum remédio arquivado.':S.busca?'Nenhum remédio encontrado.':'A farmacinha está vazia. Toque em Adicionar.'}</p></div>`}</div>`}
 
+function cartaoPush(){const e=estadoPush(),lua=S.push?.princesa||0;
+ const corpo={ligado:`<h3><span class="dot"></span>Notificações ativas</h3><p>Neste aparelho${IOS&&!parc()?', liberadas no Foco':''}.</p><button class="btn soft wide" data-act="testar">${ic('i-sino')}Mandar um miau de teste</button>`,
+  desligado:`<h3><span class="dot off"></span>Notificações desligadas</h3><p>${parc()?'Ative pra saber se a Lua esquecer alguma dose.':'Ative pra eu te lembrar na hora, mesmo com o app fechado.'}</p><button class="btn pri wide" data-act="ativar">${ic('i-sino')}Ativar notificações</button>`,
+  negado:`<h3><span class="dot off"></span>Notificações bloqueadas</h3><p>${IOS?'Libere em Ajustes do iPhone → Notificações → Mirna.':'Libere nas configurações do celular → Apps → Mirna → Notificações.'}</p>`,
+  instalar:`<h3><span class="dot off"></span>Falta um passo</h3><p>Pra receber lembretes no iPhone, adicione a Mirna à tela de início (Safari → Compartilhar → Adicionar à Tela de Início) e abra por lá.</p>`,
+  sem:`<h3><span class="dot off"></span>Sem notificações aqui</h3><p>Este navegador não recebe notificações. Use o Chrome (Android) ou a Mirna instalada no iPhone.</p>`}[e];
+ return `<div class="set" data-perch>${corpo}${parc()?`<p style="margin-top:10px"><b>Lembretes da Lua:</b> ${lua?`ativos em ${lua} ${lua===1?'aparelho':'aparelhos'}`:'desligados no celular dela'}</p>`:''}</div>`}
 function telaAjustes(){
  return `<div class="top"><div><h1>Ajustes</h1><div class="sub">${parc()?'Você é o parceiro':'Tudo pronto, Lua'}</div></div></div>
- <div class="set" data-perch><h3>Notificações</h3><p>Os lembretes no celular chegam na próxima etapa do app. Por enquanto a Mirna avisa aqui dentro, com o app aberto.</p></div>
+ ${cartaoPush()}
  <div class="set"><h3>Transição com a Mirna</h3><p>Ela anda pela tela pra trocar de aba.</p><div class="seg" role="group">${[[1,'Ligada'],[0,'Desligada']].map(([v,t])=>`<button class="${+S.transMirna===v?'on':''}" data-act="trans" data-v="${v}">${t}</button>`).join('')}</div></div>
  ${parc()?`<div class="set"><h3>Acesso</h3><p>Cada link novo desliga o anterior.</p><div class="list"><button data-act="link" data-v="princesa">${ic('i-link')}Gerar novo link da Lua</button><button data-act="link" data-v="parceiro">${ic('i-link')}Gerar novo link meu</button></div></div>`:''}
  <div class="set"><div class="list"><a href="/api/exportar" download style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed #E3D2FA;color:inherit;text-decoration:none;font-weight:700;font-size:15px">${ic('i-baixar')}Exportar dados</a><button data-act="conquistas">${ic('i-sequencia')}Conquistas</button><button data-act="onb">${ic('i-seprecisar')}Rever boas-vindas</button></div></div>`}
@@ -814,12 +824,30 @@ function horaHtml(k){const atual=k===''?'':F.horarios[+k];return `<svg class="sm
  <button class="btn pri wide" data-act="hok" data-k="${k}">${ic('i-tomei')}${k===''?'Adicionar':'Salvar horário'}</button><button class="btn white wide" data-act="close">Cancelar</button>`}
 function lerForm(){const v=id=>$('#'+id)?.value??'';F.nome=v('fn').trim();F.estoque=v('fe');F.validade=v('fv');F.obs=v('fo').trim();F.intervalo=+v('fi')||6;F.dose=+v('fd')||1;F.ciclo=[+v('fc1')||21,+v('fc2')||0];F.placebo=F.placeboS==='1'&&F.ciclo[1]>0?1:0;F.ciclo_inicio=v('fc0')||HOJE;F.inicio=v('fi0')||HOJE;F.fim=F.duracao==='data'?v('ff'):''}
 
+/* ---------- notificações ---------- */
+const PUSH=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const u8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+function estadoPush(){if(!PUSH())return IOS&&!INST?'instalar':'sem';const p=Notification.permission;return p==='granted'?'ligado':p==='denied'?'negado':'desligado'}
+async function ativarPush(){if(!PUSH()||!S.vapid)return false;if(await Notification.requestPermission()!=='granted')return false;
+ const reg=await navigator.serviceWorker.ready,chave=u8(S.vapid);let sub=await reg.pushManager.getSubscription();
+ const atual=sub?.options?.applicationServerKey&&new Uint8Array(sub.options.applicationServerKey);
+ if(sub&&atual&&(atual.length!==chave.length||atual.some((b,i)=>b!==chave[i]))){await sub.unsubscribe();sub=null} // chave do servidor mudou
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:chave});
+ const r=await chamar('POST','/api/push/inscrever',sub.toJSON());S.push=r.push;return true}
+// a cada abertura: se já tem permissão, confirma a inscrição com o servidor (o celular pode trocar o endereço)
+const sincronizarPush=()=>PUSH()&&Notification.permission==='granted'&&ativarPush().catch(()=>{});
+
 /* ---------- boas-vindas ---------- */
 let OB=0;const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),INST=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-const OBS=[
- ()=>`<div class="art"><svg viewBox="0 0 220 220" aria-hidden="true"><use href="#daisy" x="10" y="140" width="56" height="56"/><use href="#daisy" x="160" y="120" width="50" height="50"/><use href="#m-sit" x="50" y="34" width="120" height="170"/><use href="#crown" x="96" y="38" width="28" height="16"/></svg></div><h1>${parc()?'Oi! Eu sou a Mirna':'Oi, Lua! Eu sou a Mirna'}</h1><p>${parc()?'Vou cuidar da Lua com você: lembrar dos remédios e te contar se ela esquecer.':'Vou te lembrar dos remédios, cuidar da sua farmacinha e comemorar cada dia com você.'}</p><button class="btn pri wide" data-act="ob-next">${INST?'Vamos começar':'Continuar'}</button>`,
- ()=>`<div class="art"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:150px;height:150px"><use href="#m-wink"/></svg></div><h1>Me coloca na tela de início</h1><ol class="steps">${IOS?`<li style="animation-delay:.05s"><b class="n">1</b><span>No Safari, toque em ${ic('i-share')} <b>Compartilhar</b></span></li><li style="animation-delay:.12s"><b class="n">2</b><span>Escolha <b>Adicionar à Tela de Início</b></span></li><li style="animation-delay:.19s"><b class="n">3</b><span>Toque em <b>Adicionar</b> e me abra por lá</span></li>`:`<li style="animation-delay:.05s"><b class="n">1</b><span>No Chrome, toque no menu <b>⋮</b></span></li><li style="animation-delay:.12s"><b class="n">2</b><span>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></span></li><li style="animation-delay:.19s"><b class="n">3</b><span>Abra a Mirna pelo ícone novo</span></li>`}</ol><button class="btn pri wide" data-act="ob-fim">Já fiz isso</button>`];
-function onb(dir=0){OB+=dir;if(OB===1&&INST){fimOnb();return}const o=$('#onb');o.classList.remove('off');o.innerHTML=`<button class="link skip" data-act="ob-skip">Pular</button><div class="stp">${OBS[OB]()}</div><div class="dots">${OBS.map((_,k)=>`<i class="${k===OB?'on':''}"></i>`).join('')}</div>`}
+const OBS={
+ oi:()=>`<div class="art"><svg viewBox="0 0 220 220" aria-hidden="true"><use href="#daisy" x="10" y="140" width="56" height="56"/><use href="#daisy" x="160" y="120" width="50" height="50"/><use href="#m-sit" x="50" y="34" width="120" height="170"/><use href="#crown" x="96" y="38" width="28" height="16"/></svg></div><h1>${parc()?'Oi! Eu sou a Mirna':'Oi, Lua! Eu sou a Mirna'}</h1><p>${parc()?'Vou cuidar da Lua com você: lembrar dos remédios e te contar se ela esquecer.':'Vou te lembrar dos remédios, cuidar da sua farmacinha e comemorar cada dia com você.'}</p><button class="btn pri wide" data-act="ob-next">${INST?'Vamos começar':'Continuar'}</button>`,
+ inst:()=>`<div class="art"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:150px;height:150px"><use href="#m-wink"/></svg></div><h1>Me coloca na tela de início</h1><ol class="steps">${IOS?`<li style="animation-delay:.05s"><b class="n">1</b><span>No Safari, toque em ${ic('i-share')} <b>Compartilhar</b></span></li><li style="animation-delay:.12s"><b class="n">2</b><span>Escolha <b>Adicionar à Tela de Início</b></span></li><li style="animation-delay:.19s"><b class="n">3</b><span>Toque em <b>Adicionar</b> e me abra por lá</span></li>`:`<li style="animation-delay:.05s"><b class="n">1</b><span>No Chrome, toque no menu <b>⋮</b></span></li><li style="animation-delay:.12s"><b class="n">2</b><span>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></span></li><li style="animation-delay:.19s"><b class="n">3</b><span>Abra a Mirna pelo ícone novo</span></li>`}</ol>${IOS?'<button class="btn pri wide" data-act="ob-fim">Pronto, vou abrir pelo ícone</button>':'<button class="btn pri wide" data-act="ob-next">Já fiz isso</button>'}`,
+ notif:()=>`<div class="art"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:150px;height:150px"><use href="#m"/></svg></div><h1>Posso te mandar notificações?</h1><p>${parc()?'Assim eu te conto se a Lua esquecer alguma dose.':'É assim que eu te aviso na hora de cada remédio, mesmo com o app fechado.'}</p><button class="btn pri wide" data-act="ob-perm">${ic('i-sino')}Permitir notificações</button><button class="link" style="align-self:center;margin-top:10px" data-act="ob-next">Agora não</button>`,
+ foco:()=>`<div class="art"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:140px;height:140px"><use href="#m-sleep"/></svg></div><h1>Me libera no Foco</h1><p>Assim eu consigo te avisar até no modo Dormir.</p><ol class="steps"><li><b class="n">1</b><span>${ic('i-ajustes')} Ajustes → <b>Foco</b></span></li><li style="animation-delay:.07s"><b class="n">2</b><span>${ic('i-lua')} Toque em cada modo (Dormir, Pessoal…)</span></li><li style="animation-delay:.14s"><b class="n">3</b><span><b>Apps</b> → <b>Adicionar</b> → <b>Mirna</b></span></li></ol><button class="btn pri wide" data-act="ob-next">Pronto</button>`,
+ teste:()=>`<div class="art"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:150px;height:150px" id="obm"><use href="#m"/></svg></div><h1>Vamos testar?</h1><p id="obp">Vou te mandar um miau de teste agora.</p><div id="obb"><button class="btn pri wide" data-act="ob-test">${ic('i-sino')}Me manda um miau</button></div>`};
+const passos=()=>{const p=['oi'];if(!INST)p.push('inst');const pode=PUSH()&&(INST||!IOS);if(pode&&Notification.permission!=='granted')p.push('notif');if(pode&&IOS&&!parc())p.push('foco');if(pode)p.push('teste');return p};
+function onb(dir=0){const ps=passos();OB+=dir;if(OB>=ps.length){fimOnb();return}const o=$('#onb');o.classList.remove('off');o.innerHTML=`<button class="link skip" data-act="ob-skip">Pular</button><div class="stp">${OBS[ps[OB]]()}</div><div class="dots">${ps.map((_,k)=>`<i class="${k===OB?'on':''}"></i>`).join('')}</div>`}
 function fimOnb(){const o=$('#onb');loc.set('mirna-onb',1);burst(o.querySelector('.btn')||o,26);setTimeout(()=>{o.classList.add('off');entrar()},350)}
 let OI=true;
 function entrar(){if(cat.classList.contains('ready'))return;cat.classList.add('ready');setSit('m');const p=poleiro();if(!p)return;place(-90,p.y+40);hidden=false;setTimeout(()=>ir(p.x,p.y,()=>OI&&fala(parc()?'Oi! Bora cuidar dela':`Oi, ${voc()}!`,'m-wink'),{alto:true}),250)}
@@ -888,7 +916,16 @@ const A={
  'link-ok':async e=>{try{const {url}=await chamar('POST','/api/link',{para:e.dataset.v});await navigator.clipboard?.writeText(url).catch(()=>{});
   sheet(`<h2>Link novo pronto</h2><p class="sub">Já copiei. Se não colar, copie daqui:</p><label class="f"><input readonly value="${esc(url)}" onfocus="this.select()"></label><button class="btn pri wide" data-act="close">Fechar</button>`)}catch(err){closeSheet();toast(err.message,null,'m-worried')}},
  onb:()=>{OB=0;onb()},
- 'ob-next':()=>onb(1),'ob-fim':()=>fimOnb(),'ob-skip':()=>{loc.set('mirna-onb',1);$('#onb').classList.add('off');entrar()},
+ 'ob-next':()=>onb(1),
+ 'ob-perm':async e=>{e.disabled=true;let ok=false;try{ok=await ativarPush()}catch{}e.disabled=false;
+  if(ok){toast('Notificações liberadas!',null,'m-happy');onb(1)}else if(PUSH()&&Notification.permission==='denied')toast('Bloqueadas. Dá pra liberar depois nos Ajustes do celular.',null,'m-worried');else toast('Não consegui ativar agora. Tenta de novo?',null,'m-worried')},
+ 'ob-test':async()=>{$('#obb').innerHTML='<p class="sub" style="text-align:center">Enviando…</p>';let r={};try{r=await chamar('POST','/api/push/teste')}catch{}
+  $('#obm use').setAttribute('href','#m-wink');$('#obp').textContent=r.ok?'Chegou a notificação?':'Não consegui mandar. As notificações estão ativas?';
+  $('#obb').innerHTML=r.ok?`<button class="btn pri wide" data-act="ob-yes">Chegou!</button><button class="btn white wide" data-act="ob-no">Não chegou</button>`:`<button class="btn pri wide" data-act="ob-test">Tentar de novo</button><button class="btn white wide" data-act="ob-fim">Pular por enquanto</button>`},
+ 'ob-yes':()=>{$('#obm use').setAttribute('href','#m-happy');fimOnb()},
+ 'ob-no':()=>{$('#obm use').setAttribute('href','#m-worried');$('#obp').textContent=IOS?'Confere: volume ligado, Mirna liberada no Foco e notificações permitidas em Ajustes → Mirna.':'Confere: notificações da Mirna permitidas nas configurações do celular e o modo Não Perturbe desligado.';$('#obb').innerHTML=`<button class="btn pri wide" data-act="ob-test">Tentar de novo</button><button class="btn white wide" data-act="ob-fim">Seguir mesmo assim</button>`},
+ ativar:async e=>{e.disabled=true;let ok=false;try{ok=await ativarPush()}catch{}toast(ok?'Notificações ativas!':Notification.permission==='denied'?'Estão bloqueadas nos ajustes do celular':'Não consegui ativar',null,ok?'m-happy':'m-worried');render(false)},
+ testar:async()=>{toast('Enviando um miau…',null,'m-wink');try{const r=await chamar('POST','/api/push/teste');toast(!r.total?'Nenhum aparelho seu com notificação ativa':r.ok?'Mandei! Olha a notificação':'Não consegui entregar. Tenta reativar.',null,r.ok?'m-happy':'m-worried')}catch(e){falhou(e)}},'ob-fim':()=>fimOnb(),'ob-skip':()=>{loc.set('mirna-onb',1);$('#onb').classList.add('off');entrar()},
  close:()=>closeSheet(),
  'cel-close':()=>{$('#cel').classList.remove('on');S.novaFlor=true;render(false);S.novaFlor=false;setTimeout(()=>{const f=$('#jardim .fl.novo');burst(f||$('#jardim')||cat,14);irPoleiro()},500)},
  'toast-undo':()=>{const t=$('#toast');t._undo&&t._undo();t.classList.remove('on')}};
@@ -914,7 +951,7 @@ window.__estado=()=>({trans,moving,hidden,tab:S.tab});
 const espera=ms=>new Promise(r=>setTimeout(r,ms)),sp=$('#splash'),onde=loc.get(ONDE,null),volta=onde&&Date.now()-onde.t<VALE&&loc.get('mirna-onb',0),rapido=volta&&Date.now()-onde.t<15*6e4;
 Promise.all([carregar(),espera(RM||rapido?150:1100)]).then(async()=>{ultimoEstado=HOJE+JSON.stringify(S.cobrar&&[S.cobrar.i,S.cobrar.modo]);
  const oi=loc.get('mirna-oi','')!==HOJE;loc.set('mirna-oi',HOJE);sp.classList.add('acordou');const tx=sp.querySelector('p');if(oi)tx.textContent=parc()?'Oi! Bora cuidar dela':saudacao()+', '+vocDia()+'!';else tx.style.opacity=0;OI=oi;await espera(RM||rapido?120:1300);
- if(volta)restaurar(onde);else render();sp.classList.add('off');await espera(300);if(loc.get('mirna-onb',0))entrar();else onb()}).catch(()=>sp.classList.add('off'));
+ if(volta)restaurar(onde);else render();sp.classList.add('off');sincronizarPush();await espera(300);if(loc.get('mirna-onb',0))entrar();else onb()}).catch(()=>sp.classList.add('off'));
 }
 </script>
 </body>
