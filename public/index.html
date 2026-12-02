@@ -605,7 +605,10 @@ function place(x,y){cx=x;cy=y;cat.style.transform=`translate3d(${x}px,${y}px,0)`
 const tam=()=>S.tab==='cal'?[34,41]:[56,68];
 function alvo(){if(S.tab==='hoje'){const c=S.cobrar&&S.doses[S.cobrar.i].st==='pend'&&$('#dose'+S.cobrar.i);if(c)return[c,S.cobrar.modo];if(todas()&&$('#jardim'))return[$('#jardim'),'jardim']}
  const d=$('#view .day.sel');if(d)return[d,'dia'];const a=$('#view [data-perch]');return a?[a,'canto']:[null]}
-function poleiro(){const [a,md]=alvo();if(!a)return P=null;const [w,h]=tam(),r=a.getBoundingClientRect(),L=catL.getBoundingClientRect(),l=r.left-L.left,t=r.top-L.top;let x,y;
+// posição final de layout: ignora animações de entrada (o "crescer" do botão Adicionar) e o deslize da tela
+function caixa(a){let x=0,y=0,e=a;while(e&&e!==V){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}if(e!==V)return a.getBoundingClientRect();
+ const L=catL.getBoundingClientRect(),left=L.left+V.offsetLeft-catL.offsetLeft+x-V.scrollLeft,top=L.top+V.offsetTop-catL.offsetTop+y-V.scrollTop;return{left,top,width:a.offsetWidth,height:a.offsetHeight,right:left+a.offsetWidth,bottom:top+a.offsetHeight}}
+function poleiro(){const [a,md]=alvo();if(!a)return P=null;const [w,h]=tam(),r=caixa(a),L=catL.getBoundingClientRect(),l=r.left-L.left,t=r.top-L.top;let x,y;
  if(md==='dia'){x=l+r.width/2-w/2;y=t-h+4}
  else if(md==='jardim'){x=l+r.width*.6-w/2;y=t+r.height-h-4}
  else if(md==='hora'){x=l+r.width-w-118;y=t-h+8}
